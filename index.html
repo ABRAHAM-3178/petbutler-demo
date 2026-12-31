@@ -4,45 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>宠伴一生 · PetButler Demo</title>
-<meta name="description" content="宠伴一生演示：宠物档案、健康提醒与日常照护">
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<script src="config.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f0fdfa;color:#134e4a}
-header{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:28px 20px 22px}header h1{margin:0;font-size:30px}header p{margin:8px 0 0;opacity:.92}
-main{max-width:880px;margin:0 auto;padding:18px 16px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(15,118,110,.10)}.card h2{margin:0 0 10px;font-size:19px}
-.pet{font-size:44px}.tag{display:inline-block;background:#ccfbf1;color:#115e59;border-radius:999px;padding:3px 10px;font-size:13px;margin:2px}
-button{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer}
-input{width:100%;padding:10px;border:1px solid #99f6e4;border-radius:10px;margin:6px 0 10px;font-size:15px}
-li{margin:7px 0}.done{text-decoration:line-through;color:#6b7280}footer{text-align:center;color:#5f7a76;padding:10px;font-size:13px}
-#installBtn{display:none;margin-top:12px;background:#fff;color:#0f766e;font-weight:700}
-</style>
-</head>
-<body>
-<header><h1>🐾 宠伴一生</h1><p>PetButler Demo · 陪它走完一生，从每一次提醒开始</p><button id="installBtn">📲 安装到主屏幕</button></header>
+header{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:28px 20px}header h1{margin:0;font-size:30px}main{max-width:920px;margin:0 auto;padding:18px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(15,118,110,.1)}
+button{background:#0f766e;color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}input,select,textarea{width:100%;padding:10px;border:1px solid #99f6e4;border-radius:10px;margin:6px 0 10px}
+.tag{background:#ccfbf1;border-radius:999px;padding:2px 9px;font-size:13px}li{margin:8px 0}footer{text-align:center;color:#5f7a76;font-size:13px;padding:12px}#installBtn{display:none;background:#fff;color:#0f766e;font-weight:700;margin-top:10px}
+</style></head><body>
+<header><h1>🐾 宠伴一生</h1><p>PetButler Demo · 寻宠 / 线索 / 流浪标记 · Cloudflare 云端存储</p><button id="installBtn">📲 安装到主屏幕</button></header>
 <main><section class="grid">
-<article class="card"><div class="pet">🐶</div><h2>团团</h2><p><span class="tag">金毛</span><span class="tag">2 岁</span><span class="tag">28 kg</span></p><p>性格：亲人、爱游泳；过敏：鸡肉。</p></article>
-<article class="card"><h2>📅 今日照护</h2><ul id="tasks"></ul></article>
-<article class="card"><h2>💉 健康提醒</h2><ul><li>狂犬疫苗：2027-03-15</li><li>驱虫：每月 1 日</li><li>体检：2027-06-01</li></ul></article>
-<article class="card"><h2>➕ 新增提醒</h2><label>提醒内容<input id="newTask" placeholder="例如：晚上 8 点遛弯"></label><button id="addBtn">添加提醒</button><p id="msg" aria-live="polite"></p></article>
+<article class="card"><h2>🐶 团团</h2><p><span class="tag">金毛</span> <span class="tag">2 岁</span> <span class="tag">28 kg</span></p><p>今日照护：早餐、遛弯、晚餐、刷牙梳毛。</p><p id="cloudStatus">云端状态：连接中…</p></article>
+<article class="card"><h2>📍 发布到云端</h2>
+<label>类型<select id="type"><option value="lost">寻宠</option><option value="clue">线索</option><option value="stray">流浪标记</option></select></label>
+<label>标题<input id="title" placeholder="例如：公园东门走失金毛"></label>
+<label>地点<input id="location" placeholder="例如：滨江公园东门"></label>
+<label>联系方式<input id="contact" placeholder="电话/微信（演示可留空）"></label>
+<label>描述<textarea id="description" rows="3" placeholder="特征、时间、情况"></textarea></label>
+<button id="submitBtn">保存到云端</button><p id="msg" aria-live="polite"></p></article>
+<article class="card"><h2>☁️ 云端记录</h2><button id="refreshBtn">刷新列表</button><ul id="records"></ul></article>
 </section></main>
-<footer>宠伴一生 Demo · 数据仅保存在本机浏览器（localStorage）· 可安装为 PWA</footer>
+<footer>宠伴一生 Demo · 数据存 Cloudflare Workers + D1 · 可安装为 PWA</footer>
 <script>
-const KEY='petbutler-tasks-v1';
-let tasks=JSON.parse(localStorage.getItem(KEY)||'null')||[{t:'07:30 早餐 + 益生菌',d:false},{t:'12:00 午间遛弯 20 分钟',d:false},{t:'19:00 晚餐',d:false},{t:'21:00 刷牙与梳毛',d:false}];
-const ul=document.getElementById('tasks');
-function render(){ul.innerHTML='';tasks.forEach(x=>{const li=document.createElement('li');const c=document.createElement('input');c.type='checkbox';c.checked=x.d;c.style.width='auto';c.onchange=()=>{x.d=c.checked;save()};const s=document.createElement('span');s.textContent=' '+x.t;if(x.d)s.className='done';li.append(c,s);ul.appendChild(li)})}
-function save(){localStorage.setItem(KEY,JSON.stringify(tasks));render()}
-document.getElementById('addBtn').onclick=()=>{const v=document.getElementById('newTask').value.trim();if(!v)return;tasks.push({t:v,d:false});document.getElementById('newTask').value='';document.getElementById('msg').textContent='已添加：'+v;save()};
-render();
+const API=window.PET_API_BASE||'';const names={lost:'寻宠',clue:'线索',stray:'流浪标记'};
+async function load(){const ul=document.getElementById('records');try{const r=await fetch(API+'/api/records');const d=await r.json();document.getElementById('cloudStatus').textContent='云端状态：已连接 Cloudflare D1，共 '+(d.records||[]).length+' 条';ul.innerHTML='';(d.records||[]).forEach(x=>{const li=document.createElement('li');li.textContent='['+(names[x.type]||x.type)+'] '+x.title+(x.location?' · '+x.location:'')+(x.description?' · '+x.description:'');ul.appendChild(li)});if(!(d.records||[]).length)ul.innerHTML='<li>暂无记录，先发布一条吧</li>';}catch(e){document.getElementById('cloudStatus').textContent='云端状态：连接失败 '+e.message}}
+document.getElementById('refreshBtn').onclick=load;
+document.getElementById('submitBtn').onclick=async()=>{const body={type:document.getElementById('type').value,title:document.getElementById('title').value.trim(),location:document.getElementById('location').value.trim(),contact:document.getElementById('contact').value.trim(),description:document.getElementById('description').value.trim()};if(!body.title){document.getElementById('msg').textContent='请填写标题';return}const r=await fetch(API+'/api/records',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();document.getElementById('msg').textContent=d.ok?('已保存到云端，ID='+d.id):('保存失败：'+(d.error||r.status));if(d.ok)load();};
+load();
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;document.getElementById('installBtn').style.display='inline-block'});
-document.getElementById('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}};
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
-</script>
-</body>
-</html>
+document.getElementById('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
