@@ -271,7 +271,7 @@ function icon(name){
  }[name]||"";
  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px">'+p+"</svg>";
 }
-var TABS=[["wall","寻宠墙","search"],["stray","流浪标记","paw"],["genealogy","流浪家谱","book"],["why","待开发","bulb"]];if(location.search.indexOf("admin")>-1)TABS.splice(3,0,["desk","核实台","desk"]);
+var TABS=[["wall","寻宠墙","search"],["stray","流浪标记","paw"],["genealogy","流浪家谱","book"],["why","待开发","bulb"],["mine","我的","paw"]];if(location.search.indexOf("admin")>-1)TABS.splice(3,0,["desk","核实台","desk"]);
 function renderTabbar(){
  $("tabbar").innerHTML=TABS.map(function(t){
   return '<button type="button" data-tab="'+t[0]+'" class="'+(state.tab===t[0]?"on":"")+'" aria-pressed="'+(state.tab===t[0])+'"><span class="ic">'+icon(t[2])+"</span>"+t[1]+"</button>";
@@ -1572,12 +1572,41 @@ function renderWhy(){
  };
 }
 /* ============ 渲染调度 ============ */
+function renderMine(){
+ var u=null;try{u=JSON.parse(localStorage.getItem("pb_user")||"null");}catch(e){}
+ if(u){
+  $("app").innerHTML='<div class="page-head"><h1>我的</h1><p>欢迎回来，'+esc(u.name)+'。</p></div>'+
+  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">账号信息</h2><p class="small dim" style="line-height:1.8;margin:8px 0 0">昵称：'+esc(u.name)+'<br>手机号：'+esc(u.phone.replace(/(\d{3})\d{4}(\d{4})/,"$1****$2"))+'<br>城市：杭州</p></section>'+
+  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">我的记录</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">我发布的寻宠、我提交的线索、我的流浪标记会汇总在这里。</p></section>'+
+  '<button type="button" class="btn btn-black btn-full mt2" id="pb-logout">退出登录</button>'+
+  '<p class="small dim center" style="margin-top:24px">宠伴一生 · 让爱不再流浪</p>';
+  $("pb-logout").onclick=function(){localStorage.removeItem("pb_user");renderMine();};
+  return;
+ }
+ $("app").innerHTML='<div class="page-head"><h1>我的</h1><p>注册后发布寻宠、提交线索，找回进度第一时间通知你。</p></div>'+
+ '<section class="card pad mt"><h2 style="font-size:18px;margin:0 0 12px">注册 / 登录</h2>'+
+ '<label class="small" style="display:block;margin:10px 0 4px">昵称</label><input id="pb-name" type="text" placeholder="比如：临平铲屎官" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);box-sizing:border-box">'+
+ '<label class="small" style="display:block;margin:14px 0 4px">手机号</label><input id="pb-phone" type="tel" maxlength="11" placeholder="11位手机号" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);box-sizing:border-box">'+
+ '<label class="small dim" style="display:flex;gap:8px;align-items:flex-start;margin:14px 0;line-height:1.6"><input id="pb-consent" type="checkbox" style="margin-top:3px">我同意用户协议与隐私政策，手机号仅用于线索核实转交，不公开显示。</label>'+
+ '<button type="button" class="btn btn-red btn-full" id="pb-register">注册并登录</button>'+
+ '<p class="small dim" id="pb-err" style="margin:10px 0 0"></p></section>'+
+ '<p class="small dim center" style="margin-top:24px">宠伴一生 · 让爱不再流浪</p>';
+ $("pb-register").onclick=function(){
+  var name=$("pb-name").value.trim(),phone=$("pb-phone").value.trim();
+  if(!name){$("pb-err").textContent="请填昵称";return;}
+  if(!/^1\d{10}$/.test(phone)){$("pb-err").textContent="请填正确的11位手机号";return;}
+  if(!$("pb-consent").checked){$("pb-err").textContent="请先同意用户协议与隐私政策";return;}
+  localStorage.setItem("pb_user",JSON.stringify({name:name,phone:phone}));
+  renderMine();
+ };
+}
 function render(){
  destroyMaps();renderTabbar();
  if(state.tab==="wall")renderWall();
  else if(state.tab==="stray")renderStray();
  else if(state.tab==="genealogy")renderGenealogy();
  else if(state.tab==="desk")renderDesk();
+ else if(state.tab==="mine")renderMine();
  else renderWhy();
 }
 var resizeTimer=null;
