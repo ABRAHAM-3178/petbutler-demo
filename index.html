@@ -271,7 +271,7 @@ function icon(name){
  }[name]||"";
  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px">'+p+"</svg>";
 }
-var TABS=[["wall","寻宠墙","search"],["stray","流浪标记","paw"],["genealogy","流浪家谱","book"],["why","一期说明","bulb"]];if(location.search.indexOf("admin")>-1)TABS.splice(3,0,["desk","核实台","desk"]);
+var TABS=[["wall","寻宠墙","search"],["stray","流浪标记","paw"],["genealogy","流浪家谱","book"],["why","待开发","bulb"]];if(location.search.indexOf("admin")>-1)TABS.splice(3,0,["desk","核实台","desk"]);
 function renderTabbar(){
  $("tabbar").innerHTML=TABS.map(function(t){
   return '<button type="button" data-tab="'+t[0]+'" class="'+(state.tab===t[0]?"on":"")+'" aria-pressed="'+(state.tab===t[0])+'"><span class="ic">'+icon(t[2])+"</span>"+t[1]+"</button>";
@@ -1517,6 +1517,11 @@ var HANDOVER_TEXT=[
 "宠伴一生寻宠互助 · 让爱不再流浪"
 ].join("\n");
 function renderWhy(){
+ if(location.search.indexOf("admin")<0){
+  var soon=[["宠物医疗","附近医院、洗护美容、寄养训练，价格透明、评价可查"],["迎孩回家","待领养毛孩子、领养申请与回访"],["萌宠选美","晒图投票、PK排行"],["养宠百科","喂养、健康、行为小知识"],["公益社区","救助故事、志愿者、爱心任务"]];
+  $("app").innerHTML='<div class="page-head"><h1>更多功能，正在路上</h1><p>寻宠互助先行，这些功能会陆续上线，敬请期待。</p></div><section style="display:flex;flex-direction:column;gap:12px;margin-top:20px">'+soon.map(function(r){return '<article class="card pad"><div class="row-between" style="align-items:center"><h2 style="font-size:18px;margin:0">'+r[0]+'</h2><span class="chip">待开发</span></div><p class="small dim" style="line-height:1.65;margin:6px 0 0">'+r[1]+"</p></article>";}).join("")+'</section><p class="small dim center" style="margin-top:24px">宠伴一生 · 让爱不再流浪</p>';
+  return;
+ }
  var rows=[
   ["寻宠互助","一期核心","强情绪、强分享，小区群天然传播；不依赖任何商家入驻；隐私核实转交是差异化"],
   ["流浪标记","一期核心","与寻宠共用核实台；小区/大楼级网格+延迟+审核的安全机制本身就是信任卖点"],
