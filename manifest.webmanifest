@@ -1,0 +1,12 @@
+{
+  "name": "宠伴一生 PetButler",
+  "short_name": "宠伴一生",
+  "description": "宠伴一生演示：宠物档案、健康提醒与日常照护",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0fdfa",
+  "theme_color": "#0f766e",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
