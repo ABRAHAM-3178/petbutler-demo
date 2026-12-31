@@ -501,7 +501,11 @@ function openPublish(){
   '<form class="stack" id="publish-form">'+photoPickerHtml("pub-photo","上传宠物照片（可选）")+
   '<div class="cols2">'+field("宠物名字",'<input class="input" id="pub-name" placeholder="如：橘子">')+
   field("种类",'<select class="input" id="pub-species" style="width:100%"><option value="cat">猫</option><option value="dog">狗</option><option value="other">其他</option></select>')+"</div>"+
-  field("品种（可选）",'<input class="input" id="pub-breed" placeholder="如：橘猫 / 柯基">')+
+  field("品种（可选）",'<input class="input" id="pub-breed" list="breed-list" placeholder="选或手填，如：橘猫 / 柯基"><datalist id="breed-list"><option value="橘猫"><option value="狸花猫"><option value="三花猫"><option value="奶牛猫"><option value="英短"><option value="布偶"><option value="柯基"><option value="金毛"><option value="泰迪"><option value="柴犬"><option value="中华田园犬"><option value="其他"></datalist>',"下拉选不全可直接手填")+
+  '<div class="cols2">'+field("毛色",'<select class="input" id="pub-color" style="width:100%"><option>橘色</option><option>狸花</option><option>三花</option><option>黑白</option><option>纯黑</option><option>纯白</option><option>灰色</option><option>棕色</option><option>金色</option><option>其他</option></select>')+
+  field("性别",'<select class="input" id="pub-sex" style="width:100%"><option>公</option><option>母</option><option>不确定</option></select>')+"</div>"+
+  '<div class="cols2">'+field("花纹",'<select class="input" id="pub-pattern" style="width:100%"><option>条纹</option><option>斑点</option><option>纯色</option><option>白胸脯</option><option>白手套</option><option>其他</option></select>')+
+  field("项圈",'<select class="input" id="pub-collar" style="width:100%"><option>无项圈</option><option>红项圈</option><option>蓝项圈</option><option>黑项圈</option><option>带铃铛</option><option>其他</option></select>')+"</div>"+
   field("显著特征",'<textarea class="input" id="pub-features" rows="3" placeholder="如：红项圈带铃铛，胆小，听见摇粮声会探头"></textarea>',"项圈颜色、缺口、叫名字有没有反应——邻居靠这些认它")+
   areaPickerHtml(place,"pub")+
   field("走失时间",'<input class="input" id="pub-lost" placeholder="如：昨天傍晚">')+
