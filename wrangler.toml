@@ -1,0 +1,16 @@
+name = "petbutler-api"
+main = "worker.js"
+compatibility_date = "2026-12-31"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "petbutler-db"
+database_id = "a312c0fb-d160-4f45-896f-50f0cac3eb94"
+
+
+
+
+
+
+
