@@ -123,7 +123,14 @@ dl.dots dt{font-weight:700;flex-shrink:0}dl.dots dd{margin:0;text-align:right}dl
 .hidden{display:none!important}.center{text-align:center}.empty{padding:44px 16px;text-align:center;color:var(--dim);line-height:1.7}
 .leaflet-container{font:inherit}
 @media print{.tabbar,.toast{display:none}main{padding-bottom:20px}}
-.hero{padding:18px 16px!important}.hero h1{font-size:26px!important;white-space:nowrap}.card.pad{padding:14px!important}.mt{margin-top:10px!important}.map{height:240px!important;min-height:240px}</style>
+.hero{padding:18px 16px!important}.hero h1{font-size:26px!important;white-space:nowrap}.card.pad{padding:14px!important}.mt{margin-top:10px!important}.map{height:240px!important;min-height:240px}.book-cover{background:#fff!important;color:#1d1d1f!important;border:1px solid #e5e5ea;border-radius:20px!important;box-shadow:0 4px 16px rgba(0,0,0,.06)!important;padding:0!important}
+.book-cover-in{border:0!important;padding:22px 18px!important}
+.book-cover .eyebrow{color:#d81e26!important;letter-spacing:.3em!important}
+.book-cover h1{font-family:inherit!important;font-size:26px!important}
+.book-paper{background:#fff!important;background-image:none!important;border:1px solid #e5e5ea;border-radius:20px}
+.book-page{padding:14px 16px!important}
+.book-page .fig img{height:160px!important;border-radius:14px!important}
+</style>
 </head>
 <body>
 <main id="app" aria-live="polite"></main>
@@ -1584,7 +1591,10 @@ function renderMine(){
   $("app").innerHTML='<div class="page-head"><h1>我的</h1><p>欢迎回来，'+esc(u.name)+'。</p></div>'+
   '<section class="card pad mt"><h2 style="font-size:18px;margin:0">账号信息</h2><p class="small dim" style="line-height:1.8;margin:8px 0 0">昵称：'+esc(u.name)+'<br>手机号：'+esc(u.phone.replace(/(\d{3})\d{4}(\d{4})/,"$1****$2"))+'<br>城市：杭州</p></section>'+
   '<section class="card pad mt"><h2 style="font-size:18px;margin:0">智能比对 · 消息推送</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">系统会拿你宠物的照片、毛色花纹、品种、走失区域和时间，与流浪标记、家谱档案、邻居目击线索自动比对。发现高度相似的，会第一时间推送给你确认；确认是同一只后合并为一个档案，后续线索都挂到这个档案下。</p><p class="small" style="line-height:1.7;margin:10px 0 0"><span class="chip chip-red">待确认 1</span> 临平附近有一只三花猫与你的寻宠相似：毛色匹配 · 同街道片区 · 走失24小时内。点击确认或标记不是我的。</p></section>'+
-  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">我的记录</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">我发布的寻宠、我提交的线索、我的流浪标记会汇总在这里。</p></section>'+
+  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">我的宠物档案</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">提前建档：照片、特征、芯片、常去地点。走失时一键转寻宠帖，进黄金24小时轮播。</p><button type="button" class="btn btn-red btn-full" style="margin-top:10px">新建宠物档案</button></section>'+
+  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">我的记录</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">我发布的寻宠 · 我提交的线索 · 我的流浪标记 · 我的家谱贡献</p></section>'+
+  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">消息中心</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">线索提醒、比对推送、核实进度都在这里，未读红点提醒。</p></section>'+
+  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">设置</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">推送开关 · 静默时段 · 隐私与协议 · 意见反馈</p></section>'+
   '<button type="button" class="btn btn-black btn-full mt2" id="pb-logout">退出登录</button>'+
   '<p class="small dim center" style="margin-top:24px">宠伴一生 · 让爱不再流浪</p>';
   $("pb-logout").onclick=function(){localStorage.removeItem("pb_user");renderMine();};
