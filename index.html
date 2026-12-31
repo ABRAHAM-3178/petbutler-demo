@@ -1577,6 +1577,7 @@ function renderMine(){
  if(u){
   $("app").innerHTML='<div class="page-head"><h1>我的</h1><p>欢迎回来，'+esc(u.name)+'。</p></div>'+
   '<section class="card pad mt"><h2 style="font-size:18px;margin:0">账号信息</h2><p class="small dim" style="line-height:1.8;margin:8px 0 0">昵称：'+esc(u.name)+'<br>手机号：'+esc(u.phone.replace(/(\d{3})\d{4}(\d{4})/,"$1****$2"))+'<br>城市：杭州</p></section>'+
+  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">智能比对 · 消息推送</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">系统会拿你宠物的照片、毛色花纹、品种、走失区域和时间，与流浪标记、家谱档案、邻居目击线索自动比对。发现高度相似的，会第一时间推送给你确认；确认是同一只后合并为一个档案，后续线索都挂到这个档案下。</p><p class="small" style="line-height:1.7;margin:10px 0 0"><span class="chip chip-red">待确认 1</span> 临平附近有一只三花猫与你的寻宠特征相似，点击查看比对结果。</p></section>'+
   '<section class="card pad mt"><h2 style="font-size:18px;margin:0">我的记录</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">我发布的寻宠、我提交的线索、我的流浪标记会汇总在这里。</p></section>'+
   '<button type="button" class="btn btn-black btn-full mt2" id="pb-logout">退出登录</button>'+
   '<p class="small dim center" style="margin-top:24px">宠伴一生 · 让爱不再流浪</p>';
