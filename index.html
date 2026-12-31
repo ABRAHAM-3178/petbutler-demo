@@ -1621,6 +1621,13 @@ window.addEventListener("resize",function(){
  clearTimeout(resizeTimer);resizeTimer=setTimeout(render,200);
 });
 render();
+fetch("https://petbutler-api.abrahamlerer3178.workers.dev/api/records").then(function(r){return r.json();}).then(function(d){
+ (d.records||[]).filter(function(x){return x.type==="lost";}).forEach(function(x){
+  if(state.posts.some(function(p){return p.cloudId===x.id;}))return;
+  state.posts.unshift({id:state.nextId++,cloudId:x.id,petName:x.title.replace("走失",""),species:"cat",breed:"",img:x.image_url||"",sample:false,status:"searching",features:x.description||"",area:x.location||"杭州",district:"临平区",lat:x.lat,lng:x.lng,lostAt:x.created_at||"",ago:"云端记录",days:1,clueCount:0,ownerContact:""});
+ });
+ render();
+}).catch(function(){});
 
 
 </script>
