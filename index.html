@@ -549,6 +549,7 @@ function openPublish(){
      rewardRecoveryAmount:rrec?Number(formVal("pub-rrec-amt"))||0:0,
      secretFeature:formVal("pub-secret-in"),hasChip:$("pub-chip").checked,escrowStatus:"held",
      ownerContact:maskContact(contact)});
+    fetch("https://petbutler-api.abrahamlerer3178.workers.dev/api/records",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"lost",title:name+"走失",description:[formVal("pub-breed"),formVal("pub-color"),formVal("pub-pattern"),formVal("pub-sex"),formVal("pub-collar"),features].filter(Boolean).join(" "),location:place.district+"街道片区",lat:place.lat,lng:place.lng})}).catch(function(){});
     closeModal();ui.wallDistrict="全部杭州";ui.wallKeyword="";render();
     toast("已发布到寻宠墙，公开网格为"+place.district+"·"+placeName+"一带，线索核实后开通后台私联");
    };
