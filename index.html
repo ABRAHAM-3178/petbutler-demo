@@ -271,7 +271,7 @@ function icon(name){
  }[name]||"";
  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px">'+p+"</svg>";
 }
-var TABS=[["wall","寻宠墙","search"],["stray","流浪标记","paw"],["genealogy","流浪家谱","book"],["desk","核实台","desk"],["why","一期说明","bulb"]];
+var TABS=[["wall","寻宠墙","search"],["stray","流浪标记","paw"],["genealogy","流浪家谱","book"],["why","一期说明","bulb"]];if(location.search.indexOf("admin")>-1)TABS.splice(3,0,["desk","核实台","desk"]);
 function renderTabbar(){
  $("tabbar").innerHTML=TABS.map(function(t){
   return '<button type="button" data-tab="'+t[0]+'" class="'+(state.tab===t[0]?"on":"")+'" aria-pressed="'+(state.tab===t[0])+'"><span class="ic">'+icon(t[2])+"</span>"+t[1]+"</button>";
