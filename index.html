@@ -414,7 +414,7 @@ function renderWall(){
  var home=state.posts.filter(function(p){return p.status==="home";});
  var posts=wallPosts();
  var counts={};searching.forEach(function(p){counts[p.district]=(counts[p.district]||0)+1;});
- var pins=searching.filter(function(p){return p.lat&&p.lng;}).map(function(p){return{label:p.petName+" · "+p.area,lat:p.lat,lng:p.lng,radius:350};});
+ var pins=searching.filter(function(p){return p.lat&&p.lng;}).map(function(p){return{label:p.petName+" · "+p.area.split('·').slice(0,2).join('·'),lat:p.lat,lng:p.lng,radius:350};});
  var html=
  '<section class="hero"><p class="kicker">临平试点 · 只公开到街道片区</p>'+
  '<h1>宠物走失别慌，邻居一起找。</h1>'+
