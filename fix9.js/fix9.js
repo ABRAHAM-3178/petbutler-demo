@@ -14,6 +14,8 @@ if(/狗|犬/.test(txt)){var dg=S.filter(function(x){return x.kind==="dog"&&x.img
 var ct=S.filter(function(x){return x.img;})[0];return ct?ct.img:null;}
 function fix(){
 var view=window.state&&state.view;
+  document.querySelectorAll(".grid").forEach(function(el){el.style.cssText="grid-template-columns:repeat(4,minmax(0,1fr))!important";});
+  
 document.querySelectorAll("h2,h3").forEach(function(h){
 var t=h.textContent||"";
 if(view==="stray"&&t.indexOf("流浪家谱")===0){var b=h.parentElement;if(b)b.remove();}
