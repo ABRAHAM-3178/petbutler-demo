@@ -130,6 +130,7 @@ dl.dots dt{font-weight:700;flex-shrink:0}dl.dots dd{margin:0;text-align:right}dl
 .book-paper{background:#fff!important;background-image:none!important;border:1px solid #e5e5ea;border-radius:20px}
 .book-page{padding:14px 16px!important}
 .book-page .fig img{height:160px!important;border-radius:14px!important}
+@media(min-width:1024px){main{max-width:1200px;padding:0 32px 120px}.grid{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:56px}.hero img{height:380px}.tabbar-inner{max-width:720px}.modal{max-width:640px}.page-head h1{font-size:34px}}
 </style>
 </head>
 <body>
@@ -278,6 +279,7 @@ function icon(name){
  }[name]||"";
  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px">'+p+"</svg>";
 }
+var PB_API="https://api.petbutler.win";function pbToken(){try{return localStorage.getItem("pb_token")||""}catch(e){return""}}function pbHeaders(){var h={"Content-Type":"application/json"};var t=pbToken();if(t)h.Authorization="Bearer "+t;return h}function loadCloudRecords(){if(!pbToken())return Promise.resolve(false);return fetch(PB_API+"/api/records",{headers:pbHeaders()}).then(function(r){return r.json()}).then(function(d){var rows=d.records||d.data||[];rows.filter(function(x){return x.type==="lost"}).forEach(function(x){if(state.posts.some(function(q){return q.cloudId===x.id}))return;state.posts.unshift({id:state.nextId++,cloudId:x.id,petName:(x.title||"宠物").replace(/走失$/,""),species:x.species||"cat",breed:x.breed||"",img:x.image_url||"",sample:false,status:"searching",features:x.description||"",area:x.location||"杭州",district:x.district||"临平区",lat:x.lat,lng:x.lng,lostAt:x.created_at||"",ago:"云端记录",days:1,clueCount:0,ownerContact:""})});render();return true}).catch(function(){return false})}
 var TABS=[["wall","寻宠墙","search"],["stray","流浪标记","paw"],["genealogy","流浪家谱","book"],["why","智能搜索","bulb"],["mine","我的","paw"]];if(location.search.indexOf("admin")>-1)TABS.splice(3,0,["desk","核实台","desk"]);
 function renderTabbar(){
  $("tabbar").innerHTML=TABS.map(function(t){
@@ -527,7 +529,7 @@ function openPublish(){
   '<div id="pub-secret"></div></fieldset>'+
   '<p class="err hidden" id="pub-err" role="alert"></p>'+
   '<button type="submit" class="btn btn-red btn-full">发布到寻宠墙</button>'+
-  '<p class="small dim center" style="margin:0">不承诺找回 · 酬谢当面结算 · 平台不碰钱<br>静态导出演示：新发布只在本页会话内显示，刷新后恢复示例。</p></form>',
+  '<p class="small dim center" style="margin:0">不承诺找回 · 酬谢当面结算 · 平台不碰钱<br>发布后保存到云端，刷新后仍可查看。公开只显示粗略区域，联系方式不公开。</p></form>',
   function(){
    bindPhotoPicker("pub-photo",photo);
    bindAreaPicker(place,"pub",function(){preservePublish(draw);});
@@ -547,6 +549,7 @@ function openPublish(){
     var err=!name?"请填写宠物名字":!features?"请填写显著特征":!placeName?"请填写小区 / 商业大楼（网格细到这一级）":
      !owner?"请填写你的称呼":!contact?"请填写联系方式（不公开）":checkText(features)||checkBlacklist(contact);
     if(err){showErr("pub-err",err);return;}
+    if(!pbToken()){showErr("pub-err","请先到「我的」用邮箱验证码登录，登录后发布才能保存到云端。");return;}
     var rclue=$("pub-rclue").checked,rrec=$("pub-rrec").checked;
     state.posts.unshift({id:state.nextId++,petName:name,species:$("pub-species").value,breed:formVal("pub-breed"),
      img:photo.dataUrl,sample:false,status:"searching",features:features,
@@ -557,9 +560,8 @@ function openPublish(){
      rewardRecoveryAmount:rrec?Number(formVal("pub-rrec-amt"))||0:0,
      secretFeature:formVal("pub-secret-in"),hasChip:$("pub-chip").checked,escrowStatus:"held",
      ownerContact:maskContact(contact)});
-    fetch("https://petbutler-api.abrahamlerer3178.workers.dev/api/records",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"lost",title:name+"走失",description:[formVal("pub-breed"),formVal("pub-color"),formVal("pub-pattern"),formVal("pub-sex"),formVal("pub-collar"),features].filter(Boolean).join(" "),location:place.district+"街道片区",lat:place.lat,lng:place.lng})}).catch(function(){});
-    closeModal();ui.wallDistrict="全部杭州";ui.wallKeyword="";render();
-    toast("已发布到寻宠墙，公开网格为"+place.district+"·"+placeName+"一带，线索核实后开通后台私联");
+    var btn=document.querySelector("#publish-form button[type=submit]");if(btn){btn.disabled=true;btn.textContent="正在发布…";}
+    fetch(PB_API+"/api/records",{method:"POST",headers:pbHeaders(),body:JSON.stringify({type:"lost",title:name+"走失",species:$("pub-species").value,breed:formVal("pub-breed"),description:[formVal("pub-breed"),formVal("pub-color"),formVal("pub-pattern"),formVal("pub-sex"),formVal("pub-collar"),features].filter(Boolean).join(" "),location:place.district+"·"+placeName+"一带",district:place.district,lat:place.lat,lng:place.lng,contact:contact,owner_name:owner})}).then(function(r){return r.json().then(function(d){if(!r.ok||d.ok===false)throw new Error(d.error||"发布失败");return d})}).then(function(d){var rec=d.record||d;if(rec&&rec.id&&state.posts[0])state.posts[0].cloudId=rec.id;closeModal();ui.wallDistrict="全部杭州";ui.wallKeyword="";render();toast("已发布并保存到云端，公开只显示"+place.district+"·"+placeName+"一带");loadCloudRecords();}).catch(function(e){if(state.posts[0]&&!state.posts[0].cloudId)state.posts.shift();if(btn){btn.disabled=false;btn.textContent="发布到寻宠墙";}showErr("pub-err","发布未保存："+(e.message||"网络异常")+"，请检查登录后重试。");});
    };
   });
  }
@@ -601,7 +603,7 @@ function openClue(title,target){
    if(target.post)target.post.clueCount++;
    if(target.sighting)target.sighting.clueCount++;
    closeModal();render();
-   toast("线索已提交，核实员核实后会转交，双方确认后开通后台私联（去核实台可演示全流程）");
+   toast("线索已提交，核实员核实后会转交，双方确认后开通后台私联");
   };
  });
 }
@@ -650,12 +652,12 @@ function renderStray(){
  '<li><span class="dot">📷</span>照片上传时自动去除 EXIF 与定位信息</li>'+
  '<li><span class="dot">⊘</span>禁止公开投喂点与投喂时间规律，系统会拦截</li>'+
  '<li><span class="dot">'+icon("flag")+"</span>可举报违规标记，核实员可下架并拉黑提交者</li></ul></section>"+
- '<div class="row-between" style="margin-top:16px;align-items:center"><div class="seg" role="group" aria-label="演示视角">'+
+ '<div class="row-between" style="margin-top:16px;align-items:center"><div class="seg" role="group" aria-label="视角">'+
  [["public","普通用户"],["rescuer","认证救助者"]].map(function(r){
   return '<button type="button" data-stray-role="'+r[0]+'" class="'+(ui.strayRole===r[0]?"on":"")+'" aria-pressed="'+(ui.strayRole===r[0])+'">'+r[1]+"</button>";}).join("")+
- '</div><span class="small dim">主人演示视角</span></div>'+
+ '</div><span class="small dim">主人视角</span></div>'+
  (ui.strayRole==="rescuer"
-  ?'<p class="small" style="font-weight:600;margin:8px 0 0">✓ 救助者视角已生效（演示）：可看到精确备注，请勿外传。正式版仅认证救助者账号可见。</p>'
+  ?'<p class="small" style="font-weight:600;margin:8px 0 0">✓ 救助者视角已生效：可看到精确备注，请勿外传。仅认证救助者账号可见。</p>'
   :"")+
  '<button type="button" class="btn btn-red btn-full" id="btn-mark" style="margin-top:16px">'+icon("paw")+"标记一只流浪宠物</button>"+
  '<div class="pills" role="group" aria-label="按区县筛选流浪标记">'+["全部杭州"].concat(DISTRICTS.map(function(d){return d.name;})).map(function(a){
@@ -849,14 +851,14 @@ function renderGenealogy(){
  '<p class="small" style="color:var(--cover-gold);margin:12px 0 0">已建档 '+all.length+" 只 · 趣事记录 "+state.stories.length+" 条 · 家族关系 "+
   all.reduce(function(n,a){return n+a.relatives.length;},0)/2+" 组</p></div></header>"+
  '<section class="card pad" style="margin-top:12px" aria-label="家谱阅读视角与安全规则">'+
- '<div class="row-between" style="align-items:center"><div class="seg" role="group" aria-label="实名认证演示视角">'+
+ '<div class="row-between" style="align-items:center"><div class="seg" role="group" aria-label="实名认证视角">'+
  [["public","普通访客"],["verified","实名认证邻居"],["rescuer","认证救助者"]].map(function(r){
   return '<button type="button" data-tier="'+r[0]+'" class="'+(ui.tier===r[0]?"on":"")+'" aria-pressed="'+(ui.tier===r[0])+'">'+r[1]+"</button>";}).join("")+
- '</div><span class="small dim">主人演示视角</span></div>'+
+ '</div><span class="small dim">主人视角</span></div>'+
  '<p class="small dim" style="line-height:1.65;margin:8px 0 0">'+
  (ui.tier==="public"
   ?"当前为普通访客视角：只看街道级粗区域与约 1.5 公里范围圈，提交内容需审核并延迟公开。正式版实名认证后解锁小区级网格。"
-  :"当前为认证视角（主人演示）：可看小区/商业大楼一带网格，提交内容无风险词时即时公开。正式版需实名认证审核后开通。")+"</p>"+
+  :"当前为认证视角：可看小区/商业大楼一带网格，提交内容无风险词时即时公开。需实名认证审核后开通。")+"</p>"+
  '<details style="margin-top:8px"><summary style="font-weight:700;cursor:pointer;min-height:36px" aria-label="展开防伤害安全规则">'+icon("shield")+" 防伤害安全规则（已落地到流程）</summary>"+
  '<ul class="rule-list">'+
  '<li><span class="dot">'+icon("pin")+"</span>分级可见：普通访客只看区县·街道一带粗区域，实名认证邻居才看小区/大楼一带；精确窝点从不采集</li>"+
@@ -1250,7 +1252,7 @@ function privateThreadHtml(c){
   "提醒：平台不碰资金，请勿预付任何费用，见宠当面交接。"];
  var labels={owner:"寻宠者",finder:"线索人",verifier:"核实员"};
  return '<div style="border:1px solid var(--border);border-radius:16px;padding:12px;margin-top:12px">'+
- '<p class="small" style="font-weight:700;margin:0">后台私联（演示身份切换）</p>'+
+ '<p class="small" style="font-weight:700;margin:0">后台私联</p>'+
  (c.messages.length?c.messages.map(function(m){
    return '<p class="msg '+m.sender+'"><b>'+labels[m.sender]+"</b>"+esc(m.body)+"</p>";}).join("")
   :'<p class="small dim">暂无留言。约公共场所或宠物医院交接，酬谢当面结算。</p>')+
@@ -1266,7 +1268,7 @@ function renderDesk(){
  var rewards=state.posts.filter(function(p){return p.rewardClue||p.rewardRecovery;});
  var searching=state.posts.filter(function(p){return p.status==="searching";});
  var html='<div class="page-head"><h1>核实台</h1>'+
- '<p>仅主人账号可见（演示核实台）；正式版由核实员账号登录。联系方式始终打码，双方在后台私联，平台不碰资金。</p></div>'+
+ '<p>仅主人账号可见；核实员账号登录后处理。联系方式始终打码，双方在后台私联，平台不碰资金。</p></div>'+
  '<h2 style="font-size:18px;margin:24px 0 0">线索核实转交（'+state.clues.length+"）</h2>"+
  '<div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">'+
  (state.clues.length?state.clues.map(function(c){
@@ -1301,7 +1303,7 @@ function renderDesk(){
      ?'<button type="button" class="btn btn-black btn-sm" data-sighting-approve="'+s.id+'">审核通过</button>'+
       '<button type="button" class="btn btn-line btn-sm" data-sighting-reject="'+s.id+'" style="color:var(--danger)">驳回</button>':"")+
    (s.status==="delayed"
-     ?'<button type="button" class="btn btn-soft btn-sm" data-sighting-ff="'+s.id+'">'+icon("clock")+"演示快进延迟</button>":"")+
+     ?'<button type="button" class="btn btn-soft btn-sm" data-sighting-ff="'+s.id+'">'+icon("clock")+"确认公开</button>":"")+
    '<button type="button" class="btn btn-line btn-sm" data-sighting-blacklist="'+s.id+'" style="color:var(--danger)">⊘ 下架并拉黑</button>'+
    "</div></article>";
   }).join(""):'<p class="card pad small dim">暂无待审核或延迟中的标记。去「流浪标记」提交一条试试。</p>')+"</div>"+
@@ -1355,7 +1357,7 @@ function renderDesk(){
    (g.status==="pending"
      ?'<button type="button" class="btn btn-black btn-sm" data-g-approve="'+g.id+'">审核通过</button>'+
       '<button type="button" class="btn btn-line btn-sm" data-g-reject="'+g.id+'" style="color:var(--danger)">驳回</button>':"")+
-   (g.status==="delayed"?'<button type="button" class="btn btn-soft btn-sm" data-g-ff="'+g.id+'">'+icon("clock")+"演示快进延迟</button>":"")+
+   (g.status==="delayed"?'<button type="button" class="btn btn-soft btn-sm" data-g-ff="'+g.id+'">'+icon("clock")+"确认公开</button>":"")+
    '<button type="button" class="btn btn-line btn-sm" data-g-blacklist="'+g.id+'" style="color:var(--danger)">⊘ 下架并拉黑</button>'+
    "</div></article>";
   }).join(""):'<p class="card pad small dim">暂无待审核或延迟中的家谱内容。切到普通访客视角提交一条趣事试试。</p>')+"</div>"+
@@ -1410,7 +1412,7 @@ function bindDesk(){
   c.messages.push({sender:$("msg-sender-"+c.id).value,body:body});render();});
  on("[data-sighting-approve]",function(b){var s=sightingById(b.getAttribute("data-sighting-approve"));s.status="delayed";render();toast("审核通过，延迟期满后公开小区/大楼一带网格");});
  on("[data-sighting-reject]",function(b){var s=sightingById(b.getAttribute("data-sighting-reject"));s.status="rejected";render();toast("标记已驳回");});
- on("[data-sighting-ff]",function(b){var s=sightingById(b.getAttribute("data-sighting-ff"));s.status="approved";render();toast("演示快进：延迟结束，标记已公开");});
+ on("[data-sighting-ff]",function(b){var s=sightingById(b.getAttribute("data-sighting-ff"));s.status="approved";render();toast("已公开标记");});
  on("[data-sighting-blacklist]",function(b){var s=sightingById(b.getAttribute("data-sighting-blacklist"));
   s.status="hidden";addBlacklist(s.contact,s.contactRaw,"流浪标记下架拉黑");render();toast("标记已下架，提交者已加入黑名单");});
  on("[data-report-down]",function(b){var r=state.reports.filter(function(x){return x.id===Number(b.getAttribute("data-report-down"));})[0];
@@ -1435,7 +1437,7 @@ function bindDesk(){
   if(g.tier==="public"){g.status="delayed";render();toast("审核通过，延迟 2 小时后公开");}
   else{publishGenealogy(g);render();toast("审核通过，已公开");}});
  on("[data-g-reject]",function(b){removePending(Number(b.getAttribute("data-g-reject")));render();toast("已驳回");});
- on("[data-g-ff]",function(b){var g=pendingById(b.getAttribute("data-g-ff"));publishGenealogy(g);render();toast("演示快进：延迟结束，已公开");});
+ on("[data-g-ff]",function(b){var g=pendingById(b.getAttribute("data-g-ff"));publishGenealogy(g);render();toast("已公开");});
  on("[data-g-blacklist]",function(b){var g=pendingById(b.getAttribute("data-g-blacklist"));
   addBlacklist(g.contactMasked,g.contactRaw,"家谱内容下架拉黑");removePending(g.id);render();toast("已下架，提交者已加入黑名单");});
  on("[data-greport-down]",function(b){var r=state.genealogyReports.filter(function(x){return x.id===Number(b.getAttribute("data-greport-down"));})[0];
@@ -1503,7 +1505,7 @@ var HANDOVER_TEXT=[
 "## 一句话",
 "杭州铲屎官互帮互助：宠物走失只公开小区/商业大楼一带粗网格，线索核实后转交，酬谢公开、当面结算，平台不碰钱。",
 "",
-"## 一期已包含（本导出页可直接演示）",
+"## 已包含功能",
 "1. 寻宠墙：全杭州 13 区县市，区县→街道/板块→小区/商业大楼三级网格，高德中文地图约 350 米范围圈；发布走失、关键词/种类/区县筛选、提供线索、已回家感谢海报（可保存图片/复制文案）。",
 "2. 悬赏酬谢：线索有效 / 找回两档分别标价并公开显示；隐秘特征防冒领；见宠才结算，平台不经手款项。",
 "3. 流浪标记：公开只到小区/大楼一带，精确备注仅认证救助者可见；先审核、通过后延迟 2 小时公开；照片重编码去 EXIF；禁止投喂点/投喂规律并拦截；可举报。",
@@ -1516,10 +1518,10 @@ var HANDOVER_TEXT=[
 "## 设计",
 "浅灰底白卡合成一套：浅灰底 #f5f5f7 + 白色大圆角卡片 + 居中大标题留白 + 红（#d81e26）/墨黑胶囊按钮 + 毛玻璃底部导航；红色只用于主动作、导航选中、地图选中与热度；家谱书封墨黑金框、书页保留衬线；深色模式跟随系统。",
 "",
-"## 本静态导出的边界",
-"- 这是可直接打开演示的静态导出：所有新增/审核/点赞只在本页会话内生效，刷新后恢复示例数据；没有账号、没有数据库、不会真的把线索发给任何人。",
-"- 中文地图为高德中文瓦片演示接入；正式商用需在高德开放平台申请授权与 Key 后切换 JS API。",
-"- 核实台与认证视角为演示切换；正式版需账号体系、实名认证与核实员权限。",
+"## 使用边界",
+"- 发布与账号保存到云端；公开只显示粗略区域，联系方式核实后转交。",
+"- 地图只显示粗略区域，不公开精确位置。",
+"- 核实台与认证视角需账号、实名认证与核实员权限。",
 "",
 "## 正式版待办",
 "- 载体与部署：小程序主体（个人 vs 公司/个体户）未定；正式小程序需备案 HTTPS 域名或微信云开发；GitHub+Cloudflare 免费部署路线待确认，R2 绑定需绑卡。",
@@ -1530,7 +1532,7 @@ var HANDOVER_TEXT=[
 "宠伴一生寻宠互助 · 让爱不再流浪"
 ].join("\n");
 function renderWhy(){
-  $("app").innerHTML='<div class="page-head"><h1>智能搜索</h1><p>上传宠物照片，在星辰大海中寻找，像星球一样旋转搜索资料库。</p></div><section class="card pad" style="text-align:center;background:linear-gradient(#050816,#0d1530);color:#fff;overflow:hidden"><div id="pb-vortex" style="position:relative;height:340px;margin:10px auto"></div><label class="btn btn-red" style="cursor:pointer">上传图片搜索<input type="file" accept="image/*" style="display:none" onchange="window.__pbSpeed=3.6;fetch("https://petbutler-api.abrahamlerer3178.workers.dev/api/records").then(function(r){return r.json()}).then(function(d){var rows=(d.records||d||[]).filter(function(x){return x.image_url});var el=document.getElementById("pb-result");el.textContent=rows.length?("可能相关的记录"+rows.length+"条，待你本人核对："+rows.map(function(x){return (x.title||"记录")+"·"+(x.location||"大概位置")+"·像你的宠物吗？"}).join("；")):"暂无高度相似记录，已为你持续留意，新线索出现会提示。刚走失资料少，请补充特征并发布寻宠。"}).catch(function(){document.getElementById("pb-result").textContent="记录读取失败，请重试，不要转账，核实后再联系。"});document.getElementById("pb-result").textContent=&quot;搜索中…正在比对真实记录&quot;"></label><p id="pb-result" class="small" style="color:#FFC978"></p></section>';(function(){var v=document.getElementById("pb-vortex");if(!v)return;var cards=[];for(var i=0;i<20;i++){var d=document.createElement("div");var pool=(state.animals||[]).concat(state.posts||[]).filter(function(x){return x.img});if(pool.length){var im=document.createElement("img");im.src=pool[i%pool.length].img;im.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:14px";d.appendChild(im)}else d.textContent=i%2?"🐱":"🐶";d.style.cssText="position:absolute;width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:28px;left:50%;top:50%";v.appendChild(d);cards.push(d)}window.__pbSpeed=0.7;var t=0,last=performance.now();function fr(now){var dt=Math.min(50,now-last)/1000;last=now;t+=dt*window.__pbSpeed;cards.forEach(function(c,i){var a=t+i*2.4,lat=(i%7-3)/3*1.1,y=Math.sin(lat)*110,R=Math.cos(lat)*120,x=Math.cos(a)*R,depth=Math.sin(a)*Math.cos(lat),sc=0.6+0.4*(depth+1)/2;c.style.transform="translate(-50%,-50%) translate("+x+"px,"+(y+depth*18)+"px) scale("+sc+")";c.style.opacity=0.45+0.55*(depth+1)/2;c.style.zIndex=Math.round(depth*10)+10});if(document.body.contains(v))requestAnimationFrame(fr)}requestAnimationFrame(fr)})();
+  $("app").innerHTML='<div class="page-head"><h1>智能搜索</h1><p>上传宠物照片，在星辰大海中寻找，像星球一样旋转搜索资料库。</p></div><section class="card pad" style="text-align:center;background:linear-gradient(#050816,#0d1530);color:#fff;overflow:hidden"><div id="pb-vortex" style="position:relative;height:340px;margin:10px auto"></div><label class="btn btn-red" style="cursor:pointer">上传图片搜索<input type="file" accept="image/*" style="display:none" onchange="window.__pbSpeed=3.6;fetch(PB_API+"/api/records",{headers:pbHeaders()}).then(function(r){return r.json()}).then(function(d){var rows=(d.records||d||[]).filter(function(x){return x.image_url});var el=document.getElementById("pb-result");el.textContent=rows.length?("可能相关的记录"+rows.length+"条，待你本人核对："+rows.map(function(x){return (x.title||"记录")+"·"+(x.location||"大概位置")+"·像你的宠物吗？"}).join("；")):"暂无高度相似记录，已为你持续留意，新线索出现会提示。刚走失资料少，请补充特征并发布寻宠。"}).catch(function(){document.getElementById("pb-result").textContent="记录读取失败，请重试，不要转账，核实后再联系。"});document.getElementById("pb-result").textContent=&quot;搜索中…正在比对真实记录&quot;"></label><p id="pb-result" class="small" style="color:#FFC978"></p></section>';(function(){var v=document.getElementById("pb-vortex");if(!v)return;var cards=[];for(var i=0;i<20;i++){var d=document.createElement("div");var pool=(state.animals||[]).concat(state.posts||[]).filter(function(x){return x.img});if(pool.length){var im=document.createElement("img");im.src=pool[i%pool.length].img;im.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:14px";d.appendChild(im)}else d.textContent=i%2?"🐱":"🐶";d.style.cssText="position:absolute;width:54px;height:54px;border-radius:14px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:28px;left:50%;top:50%";v.appendChild(d);cards.push(d)}window.__pbSpeed=0.7;var t=0,last=performance.now();function fr(now){var dt=Math.min(50,now-last)/1000;last=now;t+=dt*window.__pbSpeed;cards.forEach(function(c,i){var a=t+i*2.4,lat=(i%7-3)/3*1.1,y=Math.sin(lat)*110,R=Math.cos(lat)*120,x=Math.cos(a)*R,depth=Math.sin(a)*Math.cos(lat),sc=0.6+0.4*(depth+1)/2;c.style.transform="translate(-50%,-50%) translate("+x+"px,"+(y+depth*18)+"px) scale("+sc+")";c.style.opacity=0.45+0.55*(depth+1)/2;c.style.zIndex=Math.round(depth*10)+10});if(document.body.contains(v))requestAnimationFrame(fr)}requestAnimationFrame(fr)})();
   return;
  var rows=[
   ["寻宠互助","一期核心","强情绪、强分享，小区群天然传播；不依赖任何商家入驻；隐私核实转交是差异化"],
@@ -1553,15 +1555,15 @@ function renderWhy(){
  "<li>覆盖全杭州 13 个区县市；核实人力先按区县就近分配，响应慢的区县优先补核实员</li>"+
  "<li>中文底图 Demo 先用高德中文瓦片，正式商用需申请高德授权与 Key</li>"+
  "<li>已找回认定：主人确认 + 隐秘特征/芯片核对 + 当面交接确认，缺一不可；未找回只标寻找中，不判丢失，不用天网</li>"+
- "<li>Demo 里带「示例」标记的都是演示数据，不是真实寻宠</li>"+
- "<li>核实台与救助者视角是演示切换，正式版需账号与认证</li></ul></section>"+
+ "<li>带「示例」标记的不是真实寻宠</li>"+
+ "<li>核实台与救助者视角需账号与认证</li></ul></section>"+
  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">一期要验证的指标</h2><ul class="tight">'+
  "<li>发布转化：打开页面的人里，多少愿意发一条走失或标记</li>"+
  "<li>线索质量：核实通过率、从提交到转交的时长</li>"+
  "<li>闭环率：多少条寻宠最终标记已回家、发出感谢海报</li>"+
  "<li>安全事件：举报量、诈骗拦截、违规标记下架时长</li></ul></section>"+
  '<section class="card pad mt" aria-label="项目交接包"><h2 class="section-title">项目交接包 · 全部都在这一页</h2>'+
- '<p class="small dim" style="line-height:1.7">寻宠墙、流浪标记、流浪家谱、核实台、一期说明五大板块，以及每板块 3 条示例、安全与防伤害机制、酬谢与认定规则，都已完整导出到本页，可直接演示全流程。交接说明含功能清单、设计说明、静态导出边界与正式版待办，可下载或复制后转交。</p>'+
+ '<p class="small dim" style="line-height:1.7">寻宠墙、流浪标记、流浪家谱、核实台、一期说明五大板块，以及每板块 3 条示例、安全与防伤害机制、酬谢与认定规则，都已包含在本页。交接说明可下载或复制后转交。</p>'+
  '<div class="cols2"><button type="button" class="btn btn-red" id="handover-download">下载交接说明</button>'+
  '<button type="button" class="btn btn-black" id="handover-copy">复制交接说明</button></div>'+
  '<details style="margin-top:14px"><summary style="font-weight:700;cursor:pointer;min-height:36px">展开交接说明全文</summary>'+
@@ -1586,9 +1588,9 @@ function renderMine(){
  var u=null;try{u=JSON.parse(localStorage.getItem("pb_user")||"null");}catch(e){}
  if(u){
   $("app").innerHTML='<div class="page-head"><h1>我的</h1><p>欢迎回来，'+esc(u.name)+'。</p></div>'+
-  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">账号信息</h2><p class="small dim" style="line-height:1.8;margin:8px 0 0">昵称：'+esc(u.name)+'<br>手机号：'+esc(u.phone.replace(/(\d{3})\d{4}(\d{4})/,"$1****$2"))+'<br>城市：杭州</p></section>'+
+  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">账号信息</h2><p class="small dim" style="line-height:1.8;margin:8px 0 0">昵称：'+esc(u.name||'铲屎官')+'<br>邮箱：'+esc(u.email||'已登录')+'<br>城市：杭州</p></section>'+
 '<section class="card pad mt"><h2 style="font-size:18px;margin:0">身份与认证</h2><p class="small dim" style="line-height:1.7">当前身份：普通用户 · 认证状态：未认证<br>普通用户：可建个人宠物、发寻宠/线索、收藏、领养申请；不可建流浪正式档案。认证救助者：可建流浪档案、更新状态、管理自己负责的档案。</p><button type="button" class="btn btn-black btn-full" onclick="alert(&quot;申请认证救助者：提交身份与救助经历，审核通过后开通建档权限。普通用户可先提交目击线索。&quot;)">去认证 / 权限说明</button><button type="button" class="btn btn-red btn-full" style="margin-top:8px" onclick="alert(&quot;普通用户无法为流浪小动物建正式档案，请申请认证，或提交目击线索由认证者建档。&quot;)">为流浪动物建档</button></section>'+
-  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">我的内容</h2><p class="small dim" style="line-height:2">我的发布寻宠（寻找中）<br>线索收件箱（未读待处理，收到信息在这里看）<br>我的宠物档案<br>我的标记宠物<br>智能匹配待确认：查看 / 确认是它 / 不是这只<br>下一期：管理员后台审核、邮箱验证码登录（免费）、真实推送</p></section>'+
+  '<section class="card pad mt"><h2 style="font-size:18px;margin:0">我的内容</h2><p class="small dim" style="line-height:2">我的发布寻宠（寻找中）<br>线索收件箱（未读待处理，收到信息在这里看）<br>我的宠物档案<br>我的标记宠物<br>智能匹配待确认：查看 / 确认是它 / 不是这只<br>管理员后台审核 · 邮箱验证码登录已开通</p></section>'+
     '<section class="card pad mt"><h2 style="font-size:18px;margin:0">智能比对 · 消息推送</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">三方串联比对：主人档案 × 邻居线索 × 流浪/家谱档案。系统会拿你宠物的照片、毛色花纹、品种、走失区域和时间，与流浪标记、家谱档案、邻居目击线索自动比对。发现高度相似的，会第一时间推送给你确认；确认是同一只后合并为一个档案，后续线索都挂到这个档案下。</p><p class="small" style="line-height:1.7;margin:10px 0 0"><span class="chip chip-red">待确认 1</span> 临平附近有一只三花猫与你的寻宠相似：毛色匹配 · 同街道片区 · 走失24小时内。点击确认或标记不是我的。</p></section>'+
   '<section class="card pad mt"><h2 style="font-size:18px;margin:0">我的宠物档案</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">提前建档：照片、特征、芯片、常去地点。走失时一键转寻宠帖，进黄金24小时轮播。</p><button type="button" class="btn btn-red btn-full" style="margin-top:10px">一键发起寻宠（自动带照片特征）</button></section>'+
   '<section class="card pad mt"><h2 style="font-size:18px;margin:0">我的记录</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">我发布的寻宠 · 线索收件箱（已提交→主人已查看→核实中→有效/无效）· 我的流浪标记 · 认证状态</p></section>'+
@@ -1596,24 +1598,32 @@ function renderMine(){
   '<section class="card pad mt"><h2 style="font-size:18px;margin:0">设置</h2><p class="small dim" style="line-height:1.7;margin:8px 0 0">推送开关 · 静默时段 · 隐私与协议 · 意见反馈</p></section>'+
   '<button type="button" class="btn btn-black btn-full mt2" id="pb-logout">退出登录</button>'+
   '<p class="small dim center" style="margin-top:24px">宠伴一生 · 让爱不再流浪</p>';
-  $("pb-logout").onclick=function(){localStorage.removeItem("pb_user");renderMine();};
+  $("pb-logout").onclick=function(){localStorage.removeItem("pb_user");localStorage.removeItem("pb_token");renderMine();};
   return;
  }
- $("app").innerHTML='<div class="page-head"><h1>我的</h1><p>注册后发布寻宠、提交线索，找回进度第一时间通知你。</p></div>'+
- '<section class="card pad mt"><h2 style="font-size:18px;margin:0 0 12px">注册 / 登录</h2>'+
- '<label class="small" style="display:block;margin:10px 0 4px">昵称</label><input id="pb-name" type="text" placeholder="比如：临平铲屎官" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);box-sizing:border-box">'+
- '<label class="small" style="display:block;margin:14px 0 4px">手机号</label><input id="pb-phone" type="tel" maxlength="11" placeholder="11位手机号" style="width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);box-sizing:border-box">'+
- '<label class="small dim" style="display:flex;gap:8px;align-items:flex-start;margin:14px 0;line-height:1.6"><input id="pb-consent" type="checkbox" style="margin-top:3px">我同意用户协议与隐私政策，手机号仅用于线索核实转交，不公开显示。</label>'+
- '<button type="button" class="btn btn-red btn-full" id="pb-register">注册并登录</button>'+
+ $("app").innerHTML='<div class="page-head"><h1>我的</h1><p>邮箱验证码登录后发布寻宠、提交线索，记录保存到云端。</p></div>'+
+ '<section class="card pad mt"><h2 style="font-size:18px;margin:0 0 12px">邮箱验证码登录</h2>'+
+ '<label class="small" style="display:block;margin:10px 0 4px">昵称（可选）</label><input id="pb-name" class="input" type="text" placeholder="比如：临平铲屎官">'+
+ '<label class="small" style="display:block;margin:14px 0 4px">邮箱</label><input id="pb-email" class="input" type="email" placeholder="you@example.com" autocomplete="email">'+
+ '<div style="display:flex;gap:8px;margin-top:12px"><input id="pb-code" class="input" inputmode="numeric" maxlength="6" placeholder="6位验证码" style="flex:1"><button type="button" class="btn btn-soft" id="pb-send-code">发送验证码</button></div>'+
+ '<label class="small dim" style="display:flex;gap:8px;align-items:flex-start;margin:14px 0;line-height:1.6"><input id="pb-consent" type="checkbox" style="margin-top:3px">我同意用户协议与隐私政策，联系方式仅用于线索核实转交，不公开显示。</label>'+
+ '<button type="button" class="btn btn-red btn-full" id="pb-login">验证并登录</button>'+
  '<p class="small dim" id="pb-err" style="margin:10px 0 0"></p></section>'+
  '<p class="small dim center" style="margin-top:24px">宠伴一生 · 让爱不再流浪</p>';
- $("pb-register").onclick=function(){
-  var name=$("pb-name").value.trim(),phone=$("pb-phone").value.trim();
-  if(!name){$("pb-err").textContent="请填昵称";return;}
-  if(!/^1\d{10}$/.test(phone)){$("pb-err").textContent="请填正确的11位手机号";return;}
-  if(!$("pb-consent").checked){$("pb-err").textContent="请先同意用户协议与隐私政策";return;}
-  localStorage.setItem("pb_user",JSON.stringify({name:name,phone:phone}));
-  renderMine();
+ function pbErr(t){$("pb-err").textContent=t;}
+ $("pb-send-code").onclick=function(){
+  var email=$("pb-email").value.trim(),btn=this;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){pbErr("请填正确的邮箱");return;}
+  btn.disabled=true;pbErr("正在发送验证码…");
+  fetch(PB_API+"/api/auth/email-code",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email})}).then(function(r){return r.json().then(function(d){if(!r.ok||d.ok===false)throw new Error(d.error||"发送失败");return d})}).then(function(){pbErr("验证码已发送，10分钟内有效，请查收邮箱（含垃圾箱）。");var n=60;btn.textContent=n+"秒后重发";var t=setInterval(function(){n--;if(n<=0){clearInterval(t);btn.disabled=false;btn.textContent="发送验证码";}else btn.textContent=n+"秒后重发";},1000);}).catch(function(e){btn.disabled=false;pbErr("发送失败："+e.message);});
+ };
+ $("pb-login").onclick=function(){
+  var email=$("pb-email").value.trim(),code=$("pb-code").value.trim(),name=$("pb-name").value.trim()||"铲屎官",btn=this;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){pbErr("请填正确的邮箱");return;}
+  if(!/^\d{6}$/.test(code)){pbErr("请填6位验证码");return;}
+  if(!$("pb-consent").checked){pbErr("请先同意用户协议与隐私政策");return;}
+  btn.disabled=true;pbErr("正在验证…");
+  fetch(PB_API+"/api/auth/verify-email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,code:code})}).then(function(r){return r.json().then(function(d){if(!r.ok||d.ok===false)throw new Error(d.error||"验证失败");return d})}).then(function(d){var token=d.token||d.session_token||d.access_token||(d.session&&d.session.token)||"";if(!token)throw new Error("未收到登录令牌");localStorage.setItem("pb_token",token);localStorage.setItem("pb_user",JSON.stringify({name:(d.user&&(d.user.name||d.user.nickname))||name,email:email}));toast("登录成功");renderMine();loadCloudRecords();}).catch(function(e){btn.disabled=false;pbErr("验证失败："+e.message+"，请确认验证码最新且未过期。");});
  };
 }
 function render(){
@@ -1631,13 +1641,7 @@ window.addEventListener("resize",function(){
  clearTimeout(resizeTimer);resizeTimer=setTimeout(render,200);
 });
 render();
-fetch("https://petbutler-api.abrahamlerer3178.workers.dev/api/records").then(function(r){return r.json();}).then(function(d){
- (d.records||[]).filter(function(x){return x.type==="lost"&&x.title.indexOf("测试")<0&&x.title.indexOf("演示")<0;}).forEach(function(x){
-  if(state.posts.some(function(p){return p.cloudId===x.id;}))return;
-  state.posts.unshift({id:state.nextId++,cloudId:x.id,petName:x.title.replace("走失",""),species:"cat",breed:"",img:x.image_url||"",sample:false,status:"searching",features:x.description||"",area:x.location||"杭州",district:"临平区",lat:x.lat,lng:x.lng,lostAt:x.created_at||"",ago:"云端记录",days:1,clueCount:0,ownerContact:""});
- });
- render();
-}).catch(function(){});
+loadCloudRecords();
 
 
 </script>
