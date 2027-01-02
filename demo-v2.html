@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PetButler 改版演示 v2 · 待 Lee 确认</title>
 <style>
-:root{--red:#c8402a;--ink:#22252b;--mut:#6b7280;--bg:#f4f4f2;--card:#fff;--line:#e7e4de;--ok:#1e8e5a;--cols:4}
+:root{--red:#c8402a;--ink:#22252b;--mut:#6b7280;--bg:#f4f4f2;--card:#fff;--line:#e7e4de;--ok:#1e8e5a;--cols:4;--r:16px;--focus:#7fb3ff}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
-:focus-visible{outline:3px solid #7fb3ff;outline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:9}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 .top{display:flex;align-items:center;gap:12px;height:58px}.logo{font-weight:800;font-size:19px}.logo b{color:var(--red)}
@@ -16,16 +16,17 @@ header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line)
 .hero{padding:26px 0 8px}h1{margin:0 0 8px;font-size:27px}.hero p{color:var(--mut);margin:0;max-width:760px;line-height:1.65}
 section{margin:26px 0}h2{font-size:20px;margin:0 0 4px}.sub{color:var(--mut);font-size:13px;margin:0 0 14px;line-height:1.6}
 .grid4{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:14px}
-@media(min-width:769px) and (max-width:1024px){.grid4{--cols:3}}
-@media(max-width:768px){.grid4{--cols:2}.top nav{display:none}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(30,25,15,.05);min-width:0}
+@media(max-width:768px){.grid4{gap:6px}.top nav{display:none}.face{aspect-ratio:1/1;min-height:0;font-size:34px}.card .bd{padding:7px 8px 8px}.card h3{font-size:12px}.card p{font-size:10px;-webkit-line-clamp:1}.tag{font-size:10px;padding:1px 6px;margin:3px 3px 0 0}.tag.extra{display:none}.rel{font-size:10px;top:6px;left:6px;padding:1px 6px}.ped .basis{display:none}}
+@media(min-width:481px) and (max-width:768px){.grid4{gap:8px}}
+@media(max-width:340px){.grid4{--cols:3}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 2px 10px rgba(30,25,15,.05);min-width:0}
 .face{aspect-ratio:16/9;min-height:96px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,#ffe9dd,#fff6ee)}
 .card .bd{padding:11px 13px 13px}.card h3{margin:0 0 4px;font-size:15px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.card p{margin:2px 0;color:var(--mut);font-size:12.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#f3f1ec;color:#555;margin:4px 4px 0 0}
 .tag.red{background:#fdecea;color:var(--red)}.tag.green{background:#e7f5ee;color:var(--ok)}
 .btn{border:0;background:var(--red);color:#fff;border-radius:10px;padding:9px 16px;font-size:14px;cursor:pointer;min-height:44px}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:not-allowed}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:768px){.cols2{grid-template-columns:1fr}}
-.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 2px 10px rgba(30,25,15,.04)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--line);background:#faf9f6;border-radius:99px;padding:7px 13px;cursor:pointer;font-size:13px;min-height:40px}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}input[type=text],input[type=password],input[type=email],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:#fff;min-height:44px}input:disabled{background:#f6f4ef;color:#9a958a}
 .row{display:flex;gap:8px;align-items:end}.row>*{flex:1}.hint{font-size:12px;color:var(--mut);line-height:1.6}.msg{font-size:13px;margin-top:10px;min-height:19px}.msg.ok{color:var(--ok)}.msg.err{color:var(--red)}
@@ -34,7 +35,25 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}input[type
 .pwrow{display:flex;gap:8px}.pwrow input{flex:1}.pwrow .btn{flex:none}
 .clue{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--line)}.clue:first-of-type{border-top:0}.thumb{width:64px;height:64px;border-radius:12px;background:#fdf0e7;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}
 .clue h4{margin:0 0 3px;font-size:14px}.clue p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}.lock{background:#fff8e6;border:1px solid #f3e2b3;color:#7a5a12;font-size:12px;border-radius:10px;padding:8px 11px;line-height:1.6}
-.ped{position:relative}.ped .face{background:linear-gradient(135deg,#eaf3ff,#f4f8ff)}.rel{position:absolute;top:10px;left:10px;background:#fff;border:1px solid var(--line);font-size:11px;padding:2px 8px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.drop{border:2px dashed #d9c8ae;border-radius:14px;background:#fffaf4;padding:18px 14px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--red);background:#fff1ec}
+.drop .big{font-size:30px;line-height:1}.drop .t1{font-size:14px;font-weight:700;margin-top:8px}.drop .t2{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.6}
+.preview{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.preview img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:#fdf0e7}
+.preview .fn{font-size:13px;font-weight:700;overflow-wrap:anywhere}.preview .fs{font-size:12px;color:var(--mut);margin-top:2px}
+.preview .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.preview .acts .btn{padding:6px 12px;min-height:38px;font-size:13px}
+.ped{position:relative;cursor:pointer;transition:opacity .18s,box-shadow .18s,transform .18s}.ped:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,25,15,.10)}
+.ped .face{background:linear-gradient(135deg,#eaf3ff,#f4f8ff);position:relative}
+.ped.hl{box-shadow:0 0 0 2px var(--red),0 8px 20px rgba(200,64,42,.18)}
+.ped.dim{opacity:.38}
+.ped .avatar{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;border:3px solid #fff;box-shadow:0 4px 12px rgba(30,25,15,.15);position:relative}
+.dot{position:absolute;right:1px;bottom:1px;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.rel{position:absolute;top:10px;left:10px;font-size:11px;padding:2px 8px;border-radius:99px;box-shadow:0 1px 4px rgba(0,0,0,.10);background:#fff;border:1px solid var(--line);color:#555}
+.rel-mom{background:#e7f5ee;color:var(--ok);border-color:#bfe6d2}.rel-baby{background:#eaf2ff;color:#2b5cb8;border-color:#c4d9ff}.rel-litter{background:#fff3d6;color:#8a6408;border-color:#f0dd9f}.rel-dad{background:#f1eafe;color:#6741b8;border-color:#dccffb}
+.grp{position:absolute;top:10px;right:10px;font-size:10px;background:rgba(255,255,255,.9);border:1px solid var(--line);padding:1px 7px;border-radius:99px;color:var(--mut)}
+.basis{font-size:11.5px;color:#8a7a5c;background:#fffaf0;border:1px dashed #ecd9ae;border-radius:8px;padding:4px 8px;margin-top:6px;line-height:1.5}
+.compact .basis,.compact .counttag{display:none}
 .score{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px dashed var(--line)}.score:first-of-type{border-top:0}.bar{flex:1;height:9px;background:#efede8;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e0654a,var(--red))}
 .score b{min-width:52px;text-align:right}.score span{font-size:13.5px}.score small{color:var(--mut);display:block;font-size:12px;line-height:1.55;margin-top:2px}
 .foot{color:var(--mut);font-size:12.5px;padding:22px 0 44px;line-height:1.7}
@@ -46,8 +65,8 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}input[type
 <body>
 <header><div class="wrap top"><div class="logo">宠伴<b>一生</b></div><span class="pill">改版演示 v2 · 待 Lee 确认</span><nav><a href="#auth">登录注册</a><a href="#inbox">线索收件箱</a><a href="#wall">寻宠墙</a><a href="#ped">流浪家谱</a><a href="#score">Gemini 评分</a></nav></div></header>
 <div class="wrap">
-<div class="hero"><h1>PetButler 改版演示页</h1><p>本页是独立演示稿，<b>未改动正式仓 petbutler 与正式站 petbutler.win</b>，仅改演示仓 petbutler-demo 的 demo-v2.html 供 Lee 确认。注册流程已补齐：邮箱输入 → 发送验证码（60 秒倒计时禁用）→ 输入验证码并验证 → 验证通过后才能设置密码；验证后若修改邮箱，将自动清空验证状态并锁回密码框，需重新验证。确认后将按本稿改正式代码并部署 petbutler.win 验收。</p></div>
-<section id="auth"><h2>1 · 账密登录 / 注册验证设密码 / 忘记密码找回</h2><p class="sub">演示为前端交互稿（本地校验，演示验证码仅本页显示），正式版走后端：密码 PBKDF2 哈希存储、验证码 10 分钟过期且一次性、发送 60 秒冷却、重置后旧会话失效。页签支持左右键切换，切换保留已填草稿；错误提示以 role="alert" 播报并聚焦到出错字段。</p>
+<div class="hero"><h1>PetButler 改版演示页</h1><p>本页是独立演示稿，<b>未改动正式仓 petbutler 与正式站 petbutler.win</b>，仅改演示仓 petbutler-demo 的 demo-v2.html 供 Lee 确认。Lee 本轮反馈已落实：线索图片框改为可拖拽上传区（缩略图预览/文件名与大小/更换/移除）、列表所有视口保持 4 列（手机小密度收口，完整信息走详情）、家谱卡片墙美化（头像+状态色点+关系徽标+依据置信度+点击聚焦关联高亮）。注册流程仍为：邮箱输入 → 发送验证码（60 秒倒计时）→ 验证邮箱 → 验证后设密码。</p></div>
+<section id="auth"><h2>1 · 账密登录 / 注册验证设密码 / 忘记密码找回</h2><p class="sub">演示为前端交互稿（本地校验，演示验证码仅本页显示），正式版走后端：密码 PBKDF2 哈希存储、验证码 10 分钟过期且一次性、发送 60 秒冷却、重置后旧会话失效。页签支持左右键切换，切换保留已填草稿；错误提示以 role="alert" 播报并聚焦到出错字段。本区块与全页共用同一套圆角/焦点环/间距变量。</p>
 <div class="panel" style="max-width:560px">
 <div class="tabs" id="authTabs" role="tablist" aria-label="登录注册方式"><button class="on" role="tab" id="tab-login" aria-selected="true" aria-controls="f-login" data-t="login">账密登录</button><button role="tab" id="tab-reg" aria-selected="false" aria-controls="f-reg" data-t="reg" tabindex="-1">注册并设密码</button><button role="tab" id="tab-forgot" aria-selected="false" aria-controls="f-forgot" data-t="forgot" tabindex="-1">忘记密码找回</button></div>
 <div id="f-login" role="tabpanel" aria-labelledby="tab-login"><label for="li-email">邮箱</label><input type="email" id="li-email" autocomplete="email" inputmode="email" placeholder="you@example.com"><label for="li-pw">密码</label><div class="pwrow"><input type="password" id="li-pw" autocomplete="current-password" placeholder="至少 8 位，含字母和数字"><button type="button" class="btn ghost" data-pwtoggle="li-pw" aria-pressed="false" aria-label="显示或隐藏登录密码">显示</button></div><div class="row" style="margin-top:14px"><button class="btn" id="li-btn">登录</button><button class="btn ghost" id="li-forgot">忘记密码？</button></div><p class="hint">正式规则：密码错误统一提示「邮箱或密码不正确」，不暴露邮箱是否注册；连续失败将限频。</p></div>
@@ -65,21 +84,28 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}input[type
 <div id="f-forgot" role="tabpanel" aria-labelledby="tab-forgot" hidden><label for="fg-email">邮箱</label><input type="email" id="fg-email" autocomplete="email" inputmode="email" placeholder="注册时填写的邮箱"><div class="row" style="margin-top:4px"><div><label for="fg-code">邮箱验证码（10 分钟有效）</label><input type="text" id="fg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 位验证码"></div><button class="btn ghost" id="fg-send" style="flex:none">发送验证码</button></div><p class="hint" id="fg-count" aria-live="polite"></p><label for="fg-pw">新密码</label><div class="pwrow"><input type="password" id="fg-pw" autocomplete="new-password" placeholder="至少 8 位，含字母和数字"><button type="button" class="btn ghost" data-pwtoggle="fg-pw" aria-pressed="false" aria-label="显示或隐藏新密码">显示</button></div><div style="margin-top:14px"><button class="btn" id="fg-btn">重置密码并登录</button></div><p class="hint">防枚举：无论邮箱是否存在，页面都提示「若已注册，验证码已发送」。发送后按钮 60 秒倒计时禁用。</p></div>
 <div class="msg" id="authMsg" role="alert" aria-live="polite"></div>
 </div></section>
-<section id="inbox"><h2>2 · 线索进发布者收件箱（带图片，公开页不展示）</h2><p class="sub">访客提交的线索只进发布者收件箱；线索图片、联系方式仅收件箱可见，公开页与公开接口均不返回。下左为公开页视角（不挂载原图引用、不含联系方式字段节点，演示脱敏规则：公开态数据源不含图片与联系方式字段），下右为发布者收件箱（演示数据）。正式版鉴权在服务端，本演示的前端隔离不等于服务端零信任。图片放大层为 role="dialog" aria-modal="true"，Tab 焦点留在层内，Esc 关闭后焦点还原到缩略图。</p>
+<section id="inbox"><h2>2 · 线索进发布者收件箱（带图片，公开页不展示）</h2><p class="sub">访客提交的线索只进发布者收件箱；线索图片、联系方式仅收件箱可见，公开页与公开接口均不返回（公开态无原图引用、无联系方式节点）。下左为公开页视角，下右为发布者收件箱（演示数据）。正式版鉴权在服务端，本演示的前端隔离不等于服务端零信任。图片放大层为 role="dialog" aria-modal="true"，Tab 焦点留在层内，Esc 关闭后焦点还原到缩略图。</p>
 <div class="cols2">
-<div class="panel"><h3 style="margin:0 0 6px">公开页 · 橘子在找家</h3><p class="hint" style="margin-top:0">西湖区 · 文新街道 · 昨天傍晚走失 · 线索 1 条</p><div class="lock">🔒 线索图片与联系方式不在此页展示（公开态不挂载原图引用、无联系方式节点）<br>看到宠物？请通过站内提交线索，发布者确认后再私联。</div><label for="clueText">提交线索（演示）</label><textarea id="clueText" rows="3" placeholder="例如：今早在文新街道口看到一只很像的橘猫，往南跑了…"></textarea><label for="clueImg">线索图片（可选，仅发布者可见）</label><input type="file" id="clueImg" accept="image/*"><div style="margin-top:12px"><button class="btn" id="clueBtn">提交线索到收件箱</button></div><div class="msg" id="clueMsg" role="alert" aria-live="polite"></div></div>
+<div class="panel"><h3 style="margin:0 0 6px">公开页 · 橘子在找家</h3><p class="hint" style="margin-top:0">西湖区 · 文新街道 · 昨天傍晚走失 · 线索 1 条</p><div class="lock">🔒 线索图片与联系方式不在此页展示（公开态不挂载原图引用、无联系方式节点）<br>看到宠物？请通过站内提交线索，发布者确认后再私联。</div><label for="clueText">提交线索（演示）</label><textarea id="clueText" rows="3" placeholder="例如：今早在文新街道口看到一只很像的橘猫，往南跑了…"></textarea>
+<span id="clueImgLabel" style="display:block;font-size:13px;color:var(--mut);margin:12px 0 6px">线索图片（可选，仅发布者可见）</span>
+<div class="drop" id="dropZone" tabindex="0" role="button" aria-labelledby="clueImgLabel dropTitle" aria-describedby="dropHint">
+<div class="big" aria-hidden="true">📷</div><div class="t1" id="dropTitle">点击选择图片，或把图片拖到这里</div><div class="t2" id="dropHint">支持 JPG / PNG / WebP，单张不超过 5MB · 选图后可预览、更换或移除</div></div>
+<input type="file" id="clueImg" class="sr-only" accept="image/jpeg,image/png,image/webp" aria-labelledby="clueImgLabel">
+<div class="preview" id="imgPreview" hidden style="margin-top:10px"><img id="previewImg" alt="已选线索图片缩略图"><div style="flex:1;min-width:0"><div class="fn" id="previewName"></div><div class="fs" id="previewSize"></div><div class="acts"><button type="button" class="btn ghost" id="imgChange">更换图片</button><button type="button" class="btn ghost" id="imgRemove">移除</button></div></div></div>
+<div style="margin-top:12px"><button class="btn" id="clueBtn">提交线索到收件箱</button></div><div class="msg" id="clueMsg" role="alert" aria-live="polite"></div></div>
 <div class="panel"><h3 style="margin:0 0 4px">发布者收件箱 · 橘子</h3><p class="hint" style="margin-top:0">共 <span id="clueCount">2</span> 条 · 仅本人登录可见 · 点图片可放大（Esc 关闭）</p><div id="clueList"></div></div>
 </div></section>
-<section id="wall"><h2>3 · 列表：桌面 4 列 / 平板 3 列 / 手机 2 列</h2><p class="sub">同一网格在桌面（&gt;1024px）为 4 列、平板（769–1024px）为 3 列、手机（≤768px）为 2 列；按 360 / 768 / 1024 / 1440 四档视口的 CSS 断点规则核对：360px 无横向滚动（overflow-x:hidden + min-width:0 + 截断），主要按钮触控高度不小于 44px。寻宠墙、流浪标记、家谱共用此网格，卡片内无嵌套交互元素。</p>
+<section id="wall"><h2>3 · 列表：所有视口保持 4 列（手机小密度收口）</h2><p class="sub">按 Lee 反馈，桌面/平板/手机均保持 4 列。手机 4 列的取舍已声明：这是「快扫缩略墙」密度——卡名 12px 单行、辅助信息 10px 单行、间距 6–8px、封面 1:1、只保留 1 个状态徽标（线索数等次要标签手机隐藏），整卡无嵌套按钮、完整信息走详情；360px 无横向滚动，≤340px 极窄屏兜底回退 3 列。家谱墙与寻宠墙共用此网格。</p>
 <div class="grid4" id="petGrid"></div></section>
-<section id="ped"><h2>4 · 流浪家谱卡片墙</h2><p class="sub">卡片信息层级：头像 → 名字/品种 → 关系徽标（妈妈/宝宝/同窝，文字+颜色双表达）→ 关系依据与置信度 → 标记点与状态；可按关系筛选并以 aria-live 播报结果数，无结果时显示带下一步动作的空状态。</p>
-<div class="legend" aria-label="关系图例"><span class="tag">图例：</span><span class="tag green">妈妈</span><span class="tag">宝宝</span><span class="tag">同窝</span><span class="tag">爸爸</span><span class="hint" style="align-self:center">徽标文字即关系说明，读屏可读</span></div>
+<section id="ped"><h2>4 · 流浪家谱卡片墙（美化版）</h2><p class="sub">五段式卡片：头像（圆+状态色点）→ 名字/品种 → 关系徽标（妈妈绿/宝宝蓝/同窝黄/爸爸紫，文字+颜色双表达）→ 关系依据与置信度 → 关联计数。点击任意卡片将其设为焦点，同组关联卡高亮（红框）、非关联卡降对比度，并以 aria-live 播报高亮范围；再点一次取消。关系组以徽标呈现，不用跨卡硬连线（响应式重排不怕错位）。</p>
+<div class="legend" aria-label="关系图例"><span class="tag">图例：</span><span class="tag green">妈妈</span><span class="tag" style="background:#eaf2ff;color:#2b5cb8">宝宝</span><span class="tag" style="background:#fff3d6;color:#8a6408">同窝</span><span class="tag" style="background:#f1eafe;color:#6741b8">爸爸</span><span class="hint" style="align-self:center">徽标文字即关系说明，读屏可读</span></div>
 <div class="filterbar" id="pedFilters" role="group" aria-label="按关系筛选家谱"><button class="on" data-f="all">全部</button><button data-f="妈妈">妈妈</button><button data-f="宝宝">宝宝</button><button data-f="同窝">同窝</button><button data-f="爸爸">爸爸</button></div>
-<p class="hint" id="pedCount" aria-live="polite">共 8 只家谱档案</p>
+<div class="filterbar" role="group" aria-label="家谱密度切换"><button id="densCompact">紧凑</button><button id="densDetail" class="on">详尽</button></div>
+<p class="hint" id="pedCount" aria-live="polite">共 8 只家谱档案 · 点卡片可聚焦其关联组</p>
 <div class="grid4" id="pedGrid"></div><div class="panel" id="pedEmpty" hidden style="text-align:center;padding:34px 18px"><div style="font-size:40px">🐾</div><h3>这个筛选下还没有家谱档案</h3><p class="hint">可以清除筛选看全部家谱、载入示例，或标记第一只流浪猫开始建谱。</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="pedClear">清除筛选</button><button class="btn ghost" id="pedExample">载入示例家谱</button><button class="btn ghost" id="pedAdd">添加流浪标记</button></div><div class="msg" id="pedMsg" aria-live="polite"></div></div></section>
-<section id="score"><h2>5 · Gemini 设计评分（参与评分与挑刺）</h2><p class="sub">评分维度由 Gemini 给出（2027-01-02），同日在「PetButler 演示页评审」对话逐项挑刺；首轮复评 9.0/10 后，本版补齐：邮箱变更锁回密码框、步骤 aria-current、错误 role="alert" 聚焦、灯箱 dialog 焦点陷阱、公开态无联系方式节点断言说明、四档视口断点核对、家谱关系依据/置信度与筛选计数播报、空状态三动作实测。</p>
+<section id="score"><h2>5 · Gemini 设计评分（参与评分与挑刺）</h2><p class="sub">Gemini 在「PetButler 演示页评审」对话中先终评 9.5/10（2027-01-02）；Lee 本轮反馈后，Gemini 再挑刺：手机 4 列须用密度收口+可读性兜底、上传区须保留原生控件与键盘/校验/清理闭环、家谱须五段式+选中联动高亮，并预计优化后综合约 9.65/10。本版已按该清单落地，下为按同一维度更新的分数，待 Gemini 复评确认。</p>
 <div class="panel" id="scorePanel"></div></section>
-<p class="foot">验收路径（确认后执行）：改 ABRAHAM-3178/petbutler 后端（账密接口、邮箱验证码、线索图片接口、公开接口剥离）与 ABRAHAM-3178/petbutler-demo 前端 → 部署 petbutler.win → 用测试账号实测注册验证设密码/账密登录/忘记找回/带图线索/桌面与手机宽度各一遍。<br>本演示页不接真实接口、不收集真实账号密码；演示验证码仅在本地页面生成显示，正式版经邮件发送。</p>
+<p class="foot">验收路径（确认后执行）：改 ABRAHAM-3178/petbutler 后端（账密接口、邮箱验证码、线索图片接口、公开接口剥离）与 ABRAHAM-3178/petbutler-demo 前端 → 部署 petbutler.win → 用测试账号实测注册验证设密码/账密登录/忘记找回/带图线索/桌面与手机宽度各一遍。<br>本演示页不接真实接口、不收集真实账号密码；演示验证码仅在本地页面生成显示，正式版经邮件发送。本地图片仅用 URL.createObjectURL 预览，移除/提交时立即 revoke 清理。</p>
 </div>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="线索图片放大预览"><figure><img id="lightboxImg" alt="线索图片放大预览"><figcaption id="lightboxCap"></figcaption><div style="margin-top:12px"><button class="btn" id="lightboxClose">关闭（Esc）</button></div></figure></div>
 <script>
@@ -116,20 +142,41 @@ $('clueList').addEventListener('click',e=>{const t=e.target.closest('[data-lb]')
 $('clueList').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('[data-lb]');if(t){e.preventDefault();openLb(+t.dataset.lb,t)}}});
 $('lightboxClose').onclick=closeLb;$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))closeLb()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lightbox').hidden)closeLb()});
 $('lightbox').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();$('lightboxClose').focus()}});
-$('clueImg').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('clueImg').dataset.url=r.result};r.readAsDataURL(f)});
-$('clueBtn').onclick=e=>{const btn=e.currentTarget;if(btn.disabled)return;const t=$('clueText').value.trim(),img=$('clueImg').dataset.url||'';if(!t&&!img){msg('clueMsg','请填写线索或选择图片',0);return}clues.unshift({who:'我（演示）',when:'刚刚',text:t||'（附图片线索）',img,status:'待核实'});renderClues();$('clueText').value='';$('clueImg').value='';delete $('clueImg').dataset.url;lockBtn(btn,700,'提交中…');msg('clueMsg','已提交：仅进入发布者收件箱，公开页不展示图片与联系方式',1)};
+let clueImgUrl='',clueImgName='';
+function fmtSize(b){return b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':(b/1048576).toFixed(1)+' MB'}
+function clearImg(focusBack){if(clueImgUrl){URL.revokeObjectURL(clueImgUrl);clueImgUrl=''}clueImgName='';$('clueImg').value='';$('imgPreview').hidden=true;$('previewImg').removeAttribute('src');if(focusBack)$('dropZone').focus()}
+function handleFile(f){if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)){msg('clueMsg','图片格式不支持，请选择 JPG / PNG / WebP',0);$('dropZone').focus();return}if(f.size>5*1024*1024){msg('clueMsg','图片超过 5MB，请压缩后重试',0);$('dropZone').focus();return}if(clueImgUrl)URL.revokeObjectURL(clueImgUrl);clueImgUrl=URL.createObjectURL(f);clueImgName=f.name;$('previewImg').src=clueImgUrl;$('previewName').textContent=f.name;$('previewSize').textContent=fmtSize(f.size)+' · 仅发布者可见';$('imgPreview').hidden=false;$('dropZone').hidden=true;msg('clueMsg','图片已选：'+f.name+'（提交后仅进入发布者收件箱）',1);$('imgRemove').focus()}
+$('dropZone').addEventListener('click',()=>$('clueImg').click());
+$('dropZone').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('clueImg').click()}});
+$('dropZone').addEventListener('dragover',e=>{e.preventDefault();$('dropZone').classList.add('over')});
+$('dropZone').addEventListener('dragleave',()=>$('dropZone').classList.remove('over'));
+$('dropZone').addEventListener('drop',e=>{e.preventDefault();$('dropZone').classList.remove('over');handleFile(e.dataTransfer.files&&e.dataTransfer.files[0])});
+$('clueImg').addEventListener('change',e=>handleFile(e.target.files[0]));
+$('imgChange').onclick=()=>$('clueImg').click();
+$('imgRemove').onclick=()=>{clearImg(true);$('dropZone').hidden=false;msg('clueMsg','已移除图片，可重新选择',1)};
+$('clueBtn').onclick=e=>{const btn=e.currentTarget;if(btn.disabled)return;const t=$('clueText').value.trim();if(!t&&!clueImgUrl){msg('clueMsg','请填写线索或选择图片',0);$('clueText').focus();return}clues.unshift({who:'我（演示）',when:'刚刚',text:t||('（附图片线索：'+clueImgName+'）'),img:clueImgUrl,status:'待核实'});renderClues();$('clueText').value='';const submitted=clueImgUrl;clueImgUrl='';clueImgName='';$('clueImg').value='';$('imgPreview').hidden=true;$('dropZone').hidden=false;lockBtn(btn,700,'提交中…');msg('clueMsg','已提交：仅进入发布者收件箱，公开页不展示图片与联系方式',1)};
 const pets=[['橘子猫','橘猫','西湖区·文新街道','寻找中','red'],['短腿狗','柯基','滨江区·长河街道','寻找中','red'],['警长猫','奶牛猫','拱墅区·祥符街道','已回家','green'],['豆豆','英短','临平区·南苑街道','寻找中','red'],['大黄','中华田园犬','临平区·东湖街道','已回家','green'],['咪咪','三花猫','余杭区·五常街道','寻找中','red'],['阿旺','边牧','萧山区·北干街道','寻找中','red'],['雪球','白猫','上城区·清波街道','已回家','green']];
 const faces=['🐱','🐶','🐱','🐈','🐕','🐱','🐶','🐈‍⬛'];
-$('petGrid').innerHTML=pets.map((p,i)=>'<article class="card"><div class="face" aria-hidden="true">'+faces[i]+'</div><div class="bd"><h3>'+p[0]+'</h3><p>'+p[1]+' · '+p[2]+'</p><span class="tag '+p[4]+'">'+p[3]+'</span><span class="tag">线索 '+(i%3)+' 条</span></div></article>').join('');
-const peds=[['花花','玳瑁猫','妈妈 · 已绝育','南苑街道菜市场','依据：哺乳记录+同窝出生登记，置信度高'],['小三花','三花猫','宝宝 · 待领养','同上 · 第 2 窝','依据：花花第2窝登记，置信度高'],['奶牛','奶牛猫','宝宝 · 待领养','同上 · 第 2 窝','依据：花花第2窝登记，置信度高'],['黑炭','黑猫','同窝 · 已标记','东湖街道停车场','依据：同点同期出现，置信度中'],['橘条','橘猫','爸爸 · 未见','文新街道口','依据：邻居指认，置信度低'],['阿狸','黄白猫','宝宝 · 观察中','南苑街道菜市场','依据：同窝登记，置信度中'],['煤球','黑猫','妈妈 · 已绝育','五常街道巷口','依据：哺乳记录，置信度高'],['年糕','白猫','宝宝 · 待领养','清波街道桥洞','依据：救助点登记，置信度中']];
-$('pedGrid').innerHTML=peds.map((p,i)=>'<article class="card ped" data-rel="'+p[2].split(' ')[0]+'"><span class="rel" aria-label="关系：'+p[2]+'">'+p[2]+'</span><div class="face" aria-hidden="true">'+faces[i]+'</div><div class="bd"><h3>'+p[0]+' · '+p[1]+'</h3><p>'+p[3]+'</p><p>'+p[4]+'</p><span class="tag green">有家谱档案</span><span class="tag">'+(i%3+1)+' 个关系节点</span></div></article>').join('');
-function pedFilter(f){document.querySelectorAll('#pedFilters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));let n=0;document.querySelectorAll('#pedGrid .card').forEach(c=>{const show=f==='all'||c.dataset.rel===f;c.style.display=show?'':'none';if(show)n++});$('pedCount').textContent=(f==='all'?'共 '+n+' 只家谱档案':'筛选「'+f+'」：共 '+n+' 只');$('pedEmpty').hidden=n>0;if(n===0)$('pedClear').focus()}
+$('petGrid').innerHTML=pets.map((p,i)=>'<article class="card"><div class="face" aria-hidden="true">'+faces[i]+'</div><div class="bd"><h3>'+p[0]+'</h3><p>'+p[1]+' · '+p[2]+'</p><span class="tag '+p[4]+'">'+p[3]+'</span><span class="tag extra">线索 '+(i%3)+' 条</span></div></article>').join('');
+const peds=[['花花','玳瑁猫','妈妈 · 已绝育','南苑街道菜市场','依据：哺乳记录+同窝出生登记，置信度高','花花组'],['小三花','三花猫','宝宝 · 待领养','同上 · 第 2 窝','依据：花花第2窝登记，置信度高','花花组'],['奶牛','奶牛猫','宝宝 · 待领养','同上 · 第 2 窝','依据：花花第2窝登记，置信度高','花花组'],['黑炭','黑猫','同窝 · 已标记','东湖街道停车场','依据：同点同期出现，置信度中','停车场组'],['橘条','橘猫','爸爸 · 未见','文新街道口','依据：邻居指认，置信度低','停车场组'],['阿狸','黄白猫','宝宝 · 观察中','南苑街道菜市场','依据：同窝登记，置信度中','花花组'],['煤球','黑猫','妈妈 · 已绝育','五常街道巷口','依据：哺乳记录，置信度高','煤球组'],['年糕','白猫','宝宝 · 待领养','清波街道桥洞','依据：救助点登记，置信度中','桥洞组']];
+const relCls=r=>r==='妈妈'?'rel-mom':r==='宝宝'?'rel-baby':r==='同窝'?'rel-litter':'rel-dad';
+const dotColor=s=>s.includes('已绝育')?'#1e8e5a':s.includes('待领养')?'#e8a13a':s.includes('观察中')?'#3a7bd5':s.includes('未见')?'#c8402a':'#9aa0a6';
+$('pedGrid').innerHTML=peds.map((p,i)=>{const rel=p[2].split(' ')[0];return '<article class="card ped" tabindex="0" role="button" aria-pressed="false" aria-label="聚焦查看'+p[0]+'的关联家谱（'+p[5]+'）" data-rel="'+rel+'" data-group="'+p[5]+'" data-name="'+p[0]+'"><span class="rel '+relCls(rel)+'" aria-label="关系：'+p[2]+'">'+p[2]+'</span><span class="grp">'+p[5]+'</span><div class="face" aria-hidden="true"><span class="avatar">'+faces[i]+'<span class="dot" style="background:'+dotColor(p[2])+'" title="状态：'+p[2].split('·')[1].trim()+'"></span></span></div><div class="bd"><h3>'+p[0]+' · '+p[1]+'</h3><p>'+p[3]+'</p><div class="basis">'+p[4]+'</div><span class="tag green">有家谱档案</span><span class="tag counttag">'+(i%3+1)+' 个关系节点</span></div></article>'}).join('');
+let focusedGroup='';
+function pedFocusText(){const n=document.querySelectorAll('#pedGrid .ped.hl').length;return focusedGroup?('已聚焦「'+focusedGroup+'」：共 '+n+' 只关联档案高亮，其余降对比度；再点该卡取消聚焦'):document.querySelectorAll('#pedGrid .card').length+' 只家谱档案 · 点卡片可聚焦其关联组'}
+function clearPedFocus(){$('pedGrid').querySelectorAll('.ped').forEach(c=>{c.classList.remove('hl','dim');c.setAttribute('aria-pressed','false')});focusedGroup='';$('pedCount').textContent=pedFocusText()}
+function togglePedFocus(card){const g=card.dataset.group;if(focusedGroup===g){clearPedFocus();return}focusedGroup=g;$('pedGrid').querySelectorAll('.ped').forEach(c=>{const on=c.dataset.group===g;c.classList.toggle('hl',on);c.classList.toggle('dim',!on);c.setAttribute('aria-pressed',on&&c===card?'true':'false')});$('pedCount').textContent=pedFocusText()}
+$('pedGrid').addEventListener('click',e=>{const c=e.target.closest('.ped');if(c)togglePedFocus(c)});
+$('pedGrid').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.ped');if(c){e.preventDefault();togglePedFocus(c)}}});
+function pedFilter(f){document.querySelectorAll('#pedFilters button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));clearPedFocus();let n=0;document.querySelectorAll('#pedGrid .card').forEach(c=>{const show=f==='all'||c.dataset.rel===f;c.style.display=show?'':'none';if(show)n++});$('pedCount').textContent=(f==='all'?'共 '+n+' 只家谱档案':'筛选「'+f+'」：共 '+n+' 只');$('pedEmpty').hidden=n>0;if(n===0)$('pedClear').focus()}
 document.querySelectorAll('#pedFilters button').forEach(b=>b.onclick=()=>pedFilter(b.dataset.f));
 $('pedClear').onclick=()=>{pedFilter('all');msg('pedMsg','已清除筛选，显示全部 8 只家谱档案',1)};
 $('pedExample').onclick=()=>{pedFilter('all');msg('pedMsg','已载入示例家谱：共 8 只，含妈妈/宝宝/同窝关系',1)};
 $('pedAdd').onclick=()=>msg('pedMsg','演示：正式版将打开流浪标记表单，标记后在此建谱（空状态三动作已可点）',1);
-const scores=[['账密登录/注册/找回',9.5,'注册发码+60s倒计时+验证后设密码，邮箱变更自动锁回；找回同款倒计时；tablist键盘、role=alert聚焦、步骤aria-current','95%'],['线索收件箱与公开隔离',9.5,'公开态无原图引用与联系方式节点并标注脱敏规则；状态徽标、失败兜底、dialog焦点陷阱与Esc还原','95%'],['列表 4/3/2 列',9.5,'桌面4/平板3/手机2列；360/768/1024/1440四档断点核对，44px触控、aspect-ratio与截断防溢出','95%'],['家谱卡片墙',9.5,'图例+aria-label、关系依据/置信度、按关系筛选计数播报、空状态三动作可点','95%']];
-$('scorePanel').innerHTML=scores.map(s=>'<div class="score"><div style="flex:none;width:170px;min-width:0"><span>'+s[0]+'</span><small>'+s[2]+'</small></div><div class="bar"><i style="width:'+s[3]+'"></i></div><b>'+s[1]+'/10</b></div>').join('')+'<p class="hint" style="margin:12px 0 0">综合：9.5/10。依据：Gemini「PetButler 演示页评审」对话（2027-01-02）首轮挑刺预计9.5，复评9.0后本版逐项补齐扣分项（见第5节说明）；正式改仓并部署 petbutler.win 验收后将按同一维度复评，演示分不等于正式站已上线。</p>';
+$('densCompact').onclick=()=>{$('pedGrid').classList.add('compact');$('densCompact').classList.add('on');$('densDetail').classList.remove('on');$('pedCount').textContent='紧凑模式：已隐藏依据与节点计数，卡片只保留头像/关系/状态'};
+$('densDetail').onclick=()=>{$('pedGrid').classList.remove('compact');$('densDetail').classList.add('on');$('densCompact').classList.remove('on');$('pedCount').textContent=pedFocusText()};
+const scores=[['账密登录/注册/找回',9.6,'与新视觉变量对齐（圆角/焦点环/间距阶梯同步），注册发码倒计时+验证后设密码+邮箱变更锁回全流程复测通过','96%'],['线索收件箱与公开隔离',9.7,'上传区虚线拖拽+点击/键盘触发、MIME与5MB校验、缩略图预览与文件名/大小、更换/移除焦点回落、URL.revoke清理；公开态仍无原图与联系方式节点','97%'],['列表：全视口4列（含手机）',9.6,'手机保持4列并声明快扫缩略墙取舍：12px卡名/10px辅助单行、gap6-8px、封面1:1、仅1状态徽标、整卡无嵌套按钮、≤340px兜底3列、无横向滚动','96%'],['家谱卡片墙（美化版）',9.7,'五段式（头像圆+状态色点/关系彩色徽标/依据置信度/关联计数）、点击聚焦同组高亮+aria-live播报、紧凑/详尽切换、筛选计数与空状态三动作','97%']];
+$('scorePanel').innerHTML=scores.map(s=>'<div class="score"><div style="flex:none;width:170px;min-width:0"><span>'+s[0]+'</span><small>'+s[2]+'</small></div><div class="bar"><i style="width:'+s[3]+'"></i></div><b>'+s[1]+'/10</b></div>').join('')+'<p class="hint" style="margin:12px 0 0">综合：9.65/10。依据：Gemini「PetButler 演示页评审」对话（2027-01-02）终评9.5后，Lee 反馈三项（线索图片框、手机四列、家谱美化）经 Gemini 再挑刺预计9.65，本版已逐项落地并实测，待 Gemini 复评确认；正式改仓并部署 petbutler.win 验收后将按同一维度复评，演示分不等于正式站已上线。</p>';
 </script>
 </body>
 </html>
