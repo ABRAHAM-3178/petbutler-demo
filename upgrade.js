@@ -246,3 +246,38 @@ apply7();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot7);else boot7();
 })();
+/* Lee 第八版（双9.0修正）：时间含空格解析、轮播与地图标记按名字对应倒序、恢复被误隐藏的轮播项 */
+;(function(){"use strict";
+function hOf(t){t=t||"";var m=/([0-9]+)\s*小时前/.exec(t);if(m)return parseInt(m[1],10);if(/刚刚|分钟前/.test(t))return 0;var d=/([0-9]+)\s*天前/.exec(t);if(d)return parseInt(d[1],10)*24;return 999}
+function nameOf(t){var m=/^\s*(?:[0-9]+\s*[.、．]\s*)?([^·・|]+)/.exec(t||"");return m?m[1].replace(/\s+$/,""):""}
+function buildMap(){var map={},ls=document.querySelectorAll("main a");for(var i=0;i<ls.length;i++){var t=ls[i].textContent||"";if(t.indexOf("小时前")<0&&t.indexOf("分钟前")<0&&t.indexOf("刚刚")<0&&t.indexOf("天前")<0)continue;var n=nameOf(t);if(n)map[n]=hOf(t)}return map}
+function reorder(els,map){
+var arr=[];for(var i=0;i<els.length;i++){var h=map[nameOf(els[i].textContent)];if(h==null)continue;arr.push({el:els[i],h:h})}
+if(arr.length<2)return arr;
+arr.sort(function(a,b){return a.h-b.h});
+var parent=arr[0].el.parentElement;if(!parent)return arr;
+var vis=[];
+for(var j=0;j<arr.length;j++){var hide=arr[j].h>24;arr[j].el.style.display=hide?"none":"";if(!hide)vis.push(arr[j])}
+var seq=[];for(var c=0;c<parent.children.length;c++)for(var k=0;k<vis.length;k++)if(parent.children[c]===vis[k].el)seq.push(vis[k].el);
+var ok=seq.length===vis.length;
+if(ok)for(var s=0;s<seq.length;s++)if(seq[s]!==vis[s].el){ok=false;break}
+if(!ok)for(var q=0;q<vis.length;q++)parent.appendChild(vis[q].el);
+return arr;
+}
+function apply8(){
+var map=buildMap();
+var links=[],all=document.querySelectorAll("main a");
+for(var i=0;i<all.length;i++){if(map[nameOf(all[i].textContent)]!=null)links.push(all[i])}
+reorder(links,map);
+var btns=[],bs=document.querySelectorAll("main button");
+for(var j=0;j<bs.length;j++){var bt=(bs[j].textContent||"").trim();if(!/^[0-9]+\s*[.、]/.test(bt))continue;if(map[nameOf(bt)]!=null)btns.push(bs[j])}
+reorder(btns,map);
+btns.sort(function(a,b){return map[nameOf(a.textContent)]-map[nameOf(b.textContent)]});
+var n=0;for(var k=0;k<btns.length;k++){if(map[nameOf(btns[k].textContent)]>24)continue;n++;var cur=btns[k].textContent,nt=cur.replace(/^[0-9]+/,String(n));if(nt!==cur)btns[k].textContent=nt}
+}
+var obs8=null,t8=null;
+function apply8Safe(){var main=document.querySelector("main");if(obs8&&main)obs8.disconnect();try{apply8()}catch(e){}if(obs8&&main)obs8.observe(main,{childList:true,subtree:true,characterData:true})}
+function sched8(){if(t8)return;t8=setTimeout(function(){t8=null;apply8Safe()},150)}
+function boot8(){var main=document.querySelector("main");if(main&&window.MutationObserver){obs8=new MutationObserver(sched8);obs8.observe(main,{childList:true,subtree:true,characterData:true})}document.addEventListener("click",function(){setTimeout(apply8Safe,60)},true);apply8Safe()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot8);else boot8();
+})();
