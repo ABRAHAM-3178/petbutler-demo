@@ -48,3 +48,12 @@
   var timer = setInterval(function () { init(); tries++; if (tries > 15) clearInterval(timer); }, 1000);
   if (window.MutationObserver) new MutationObserver(function () { ensure(); enhanceClue(); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+// Lee10: account(#pbupAuth)+comm(#lost-comm) into Mine panel only
+(function(){
+var holder=document.createElement('div');holder.id='pbMineHolder';holder.style.display='none';var busy=false,tm=null;
+function nodes(){var a=[];var x=document.getElementById('pbupAuth');if(x)a.push(x);var y=document.getElementById('lost-comm');if(y)a.push(y);return a;}
+function isMine(){try{if(window.state&&window.state.view)return window.state.view==='mine';}catch(e){}var b=document.querySelector('#tabbar button.on');return !!(b&&b.getAttribute('data-tab')==='mine');}
+function place(){if(busy||!document.body)return;busy=true;try{if(!holder.parentNode)document.body.appendChild(holder);var app=document.getElementById('app')||document.querySelector('main');var ns=nodes();if(isMine()&&app){ns.forEach(function(n){n.style.display='';});var ok=ns.length>0&&app.lastChild===ns[ns.length-1]&&ns.every(function(n,i){return n.parentNode===app&&(i===ns.length-1||n.nextSibling===ns[i+1]);});if(!ok)ns.forEach(function(n){app.appendChild(n);});}else{ns.forEach(function(n){n.style.display='none';if(n.parentNode!==holder)holder.appendChild(n);});}}catch(e){}busy=false;}
+function start(){place();var app=document.getElementById('app');if(app)new MutationObserver(function(){if(busy)return;clearTimeout(tm);tm=setTimeout(place,30);}).observe(app,{childList:true});document.addEventListener('click',function(){setTimeout(place,60);setTimeout(place,350);},true);setInterval(place,800);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,250);});else setTimeout(start,250);
+})();
