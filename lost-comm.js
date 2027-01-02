@@ -65,3 +65,11 @@ sync();setInterval(sync,50);document.addEventListener('click',function(){sync();
 function css(){if(document.getElementById('pbMobileBtns')||!document.head)return;var st=document.createElement('style');st.id='pbMobileBtns';st.textContent='@media(max-width:640px){#lost-comm .lc-links{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important}#lost-comm .lc-links a{padding:8px 2px!important;font-size:12px!important;text-align:center!important;line-height:1.35!important}.hero-btns{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}.hero-btns>*{width:100%!important}#pbupAuth [role="tablist"]{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}#pbupAuth [role="tablist"]>*{width:100%!important}#tabbar{display:grid!important;grid-template-columns:repeat(5,1fr)!important}#tabbar button{width:100%!important}}';document.head.appendChild(st);}
 css();setInterval(css,1000);
 })();
+// Lee12: preserve app state object (Lee11 replaced window.state, breaking tab switch) - merge instead of replace, restore tab from nav
+(function(){
+var cur=null;
+function mineNow(){var b=document.querySelector('#tabbar button.on');if(b)return b.textContent.trim()==='\u6211\u7684';return false;}
+function sync(){try{var o=window.state;if(!o||typeof o!=='object')o={};if(cur&&o!==cur){for(var k in cur)if(!(k in o))o[k]=cur[k];}cur=o;var b=document.querySelector('#tabbar button.on');if(b&&b.getAttribute('data-tab'))cur.tab=b.getAttribute('data-tab');cur.view=mineNow()?'mine':'wall';window.state=cur;}catch(e){}}
+var okDef=false;try{Object.defineProperty(window,'state',{configurable:true,get:function(){return cur;},set:function(v){if(v&&typeof v==='object'){if(!cur)cur=v;else for(var k in v)cur[k]=v[k];}}});okDef=true;}catch(e){}
+sync();setInterval(sync,okDef?50:30);
+})();
