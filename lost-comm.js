@@ -60,7 +60,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 // Lee11: correct Mine detection for Lee10 (sync window.state.view from tabbar/h1) + mobile button layout (4-col comm links, equal columns)
 (function(){
 function mineNow(){var b=document.querySelector('#tabbar button.on');if(b)return b.textContent.trim()==='\u6211\u7684';var h=document.querySelector('#app h1');return !!(h&&h.textContent.indexOf('\u6211\u7684')>=0);}
-function sync(){try{window.state={view:mineNow()?'mine':'wall'};}catch(e){}}
+function sync(){try{if(!window.state||typeof window.state!=='object')window.state={};window.state.view=mineNow()?'mine':'wall';}catch(e){}}
 sync();setInterval(sync,50);document.addEventListener('click',function(){sync();setTimeout(sync,30);},true);
 function css(){if(document.getElementById('pbMobileBtns')||!document.head)return;var st=document.createElement('style');st.id='pbMobileBtns';st.textContent='@media(max-width:640px){#lost-comm .lc-links{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important}#lost-comm .lc-links a{padding:8px 2px!important;font-size:12px!important;text-align:center!important;line-height:1.35!important}.hero-btns{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}.hero-btns>*{width:100%!important}#pbupAuth [role="tablist"]{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}#pbupAuth [role="tablist"]>*{width:100%!important}#tabbar{display:grid!important;grid-template-columns:repeat(5,1fr)!important}#tabbar button{width:100%!important}}';document.head.appendChild(st);}
 css();setInterval(css,1000);
