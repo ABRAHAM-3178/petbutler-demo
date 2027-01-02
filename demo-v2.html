@@ -29,13 +29,14 @@ section{margin:26px 0}h2{font-size:20px;margin:0 0 4px}.sub{color:var(--mut);fon
 .panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 2px 10px rgba(30,25,15,.04)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:1px solid var(--line);background:#faf9f6;border-radius:99px;padding:7px 13px;cursor:pointer;font-size:13px;min-height:40px}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}input[type=text],input[type=password],input[type=email],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:#fff;min-height:44px}input:disabled{background:#f6f4ef;color:#9a958a}
+input[type=radio]{width:18px;height:18px;min-height:0;vertical-align:-3px;margin-right:4px}
+.radios{display:flex;gap:8px;flex-wrap:wrap}.radios label{display:inline-flex;align-items:center;border:1px solid var(--line);background:#faf9f6;border-radius:99px;padding:7px 12px;cursor:pointer;color:var(--ink);font-size:13px;margin:0;min-height:40px}.radios label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
 .row{display:flex;gap:8px;align-items:end}.row>*{flex:1}.hint{font-size:12px;color:var(--mut);line-height:1.6}.msg{font-size:13px;margin-top:10px;min-height:19px}.msg.ok{color:var(--ok)}.msg.err{color:var(--red)}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}.step{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut);background:#faf9f6}.step.on{border-color:var(--red);color:var(--red);background:#fff1ec;font-weight:700}.step.done{border-color:var(--ok);color:var(--ok);background:#e7f5ee}
 .strength{height:8px;background:#efede8;border-radius:99px;overflow:hidden;margin-top:6px}.strength i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
 .pwrow{display:flex;gap:8px}.pwrow input{flex:1}.pwrow .btn{flex:none}
 .clue{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--line)}.clue:first-of-type{border-top:0}.thumb{width:64px;height:64px;border-radius:12px;background:#fdf0e7;display:flex;align-items:center;justify-content:center;font-size:30px;flex:none;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}
 .clue h4{margin:0 0 3px;font-size:14px}.clue p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}.lock{background:#fff8e6;border:1px solid #f3e2b3;color:#7a5a12;font-size:12px;border-radius:10px;padding:8px 11px;line-height:1.6}
-.clue .tag{max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .drop{border:2px dashed #d9c8ae;border-radius:14px;background:#fffaf4;padding:18px 14px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
 .drop:hover,.drop.over{border-color:var(--red);background:#fff1ec}
@@ -88,7 +89,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}input[type
 <body>
 <header><div class="wrap top"><div class="logo">宠伴<b>一生</b></div><span class="pill">改版演示 v2 · 待 Lee 确认</span><nav><a href="#auth">登录注册</a><a href="#inbox">线索收件箱</a><a href="#wall">寻宠墙</a><a href="#ped">流浪家谱</a><a href="#score">Gemini 评分</a></nav></div></header>
 <div class="wrap">
-<div class="hero"><h1>PetButler 改版演示页</h1><p>本页是独立演示稿，<b>未改动正式仓 petbutler 与正式站 petbutler.win</b>，仅改演示仓 petbutler-demo 的 demo-v2.html 供 Lee 确认。Lee 本轮反馈已落实：详情族系面板内可「添加下一代」（peer 组改为「添加疑似同窝/观察记录」），上传线索表单可选择关联族系（仅供发布者审核，演示态不自动写入家谱）。此前已落实：点卡进详情看族系、线索拖拽上传框、所有视口保持 4 列。注册流程仍为：邮箱输入 → 发送验证码（60 秒倒计时）→ 验证邮箱 → 验证后设密码。</p></div>
+<div class="hero"><h1>PetButler 改版演示页</h1><p>本页是独立演示稿，<b>未改动正式仓 petbutler 与正式站 petbutler.win</b>，仅改演示仓 petbutler-demo 的 demo-v2.html 供 Lee 确认。Lee 本轮反馈已落实：详情族系面板内可「添加下一代」（peer 组改为「添加疑似同窝/观察记录」）；<b>族系选择只在上传动物档案/发布时增加，提交线索表单不加族系</b>（家谱区「上传动物档案 / 发布」表单可选关联族系）。此前已落实：点卡进详情看族系、线索拖拽上传框、所有视口保持 4 列。注册流程仍为：邮箱输入 → 发送验证码（60 秒倒计时）→ 验证邮箱 → 验证后设密码。</p></div>
 <section id="auth"><h2>1 · 账密登录 / 注册验证设密码 / 忘记密码找回</h2><p class="sub">演示为前端交互稿（本地校验，演示验证码仅本页显示），正式版走后端：密码 PBKDF2 哈希存储、验证码 10 分钟过期且一次性、发送 60 秒冷却、重置后旧会话失效。页签支持左右键切换，切换保留已填草稿；错误提示以 role="alert" 播报并聚焦到出错字段。本区块与全页共用同一套圆角/焦点环/间距变量。</p>
 <div class="panel" style="max-width:560px">
 <div class="tabs" id="authTabs" role="tablist" aria-label="登录注册方式"><button class="on" role="tab" id="tab-login" aria-selected="true" aria-controls="f-login" data-t="login">账密登录</button><button role="tab" id="tab-reg" aria-selected="false" aria-controls="f-reg" data-t="reg" tabindex="-1">注册并设密码</button><button role="tab" id="tab-forgot" aria-selected="false" aria-controls="f-forgot" data-t="forgot" tabindex="-1">忘记密码找回</button></div>
@@ -107,12 +108,9 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}input[type
 <div id="f-forgot" role="tabpanel" aria-labelledby="tab-forgot" hidden><label for="fg-email">邮箱</label><input type="email" id="fg-email" autocomplete="email" inputmode="email" placeholder="注册时填写的邮箱"><div class="row" style="margin-top:4px"><div><label for="fg-code">邮箱验证码（10 分钟有效）</label><input type="text" id="fg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 位验证码"></div><button class="btn ghost" id="fg-send" style="flex:none">发送验证码</button></div><p class="hint" id="fg-count" aria-live="polite"></p><label for="fg-pw">新密码</label><div class="pwrow"><input type="password" id="fg-pw" autocomplete="new-password" placeholder="至少 8 位，含字母和数字"><button type="button" class="btn ghost" data-pwtoggle="fg-pw" aria-pressed="false" aria-label="显示或隐藏新密码">显示</button></div><div style="margin-top:14px"><button class="btn" id="fg-btn">重置密码并登录</button></div><p class="hint">防枚举：无论邮箱是否存在，页面都提示「若已注册，验证码已发送」。发送后按钮 60 秒倒计时禁用。</p></div>
 <div class="msg" id="authMsg" role="alert" aria-live="polite"></div>
 </div></section>
-<section id="inbox"><h2>2 · 线索进发布者收件箱（带图片，公开页不展示）</h2><p class="sub">访客提交的线索只进发布者收件箱；线索图片、联系方式仅收件箱可见，公开页与公开接口均不返回（公开态无原图引用、无联系方式节点）。下左为公开页视角，下右为发布者收件箱（演示数据）。正式版鉴权在服务端，本演示的前端隔离不等于服务端零信任。图片放大层为 role="dialog" aria-modal="true"，Tab 焦点留在层内，Esc 关闭后焦点还原到缩略图。</p>
+<section id="inbox"><h2>2 · 线索进发布者收件箱（带图片，公开页不展示）</h2><p class="sub">访客提交的线索只进发布者收件箱；线索图片、联系方式仅收件箱可见，公开页与公开接口均不返回（公开态无原图引用、无联系方式节点）。下左为公开页视角，下右为发布者收件箱（演示数据）。正式版鉴权在服务端，本演示的前端隔离不等于服务端零信任。图片放大层为 role="dialog" aria-modal="true"，Tab 焦点留在层内，Esc 关闭后焦点还原到缩略图。线索表单不加族系（按 Lee 补充，族系只在上传动物档案/发布时增加）。</p>
 <div class="cols2">
 <div class="panel"><h3 style="margin:0 0 6px">公开页 · 橘子在找家</h3><p class="hint" style="margin-top:0">西湖区 · 文新街道 · 昨天傍晚走失 · 线索 1 条</p><div class="lock">🔒 线索图片与联系方式不在此页展示（公开态不挂载原图引用、无联系方式节点）<br>看到宠物？请通过站内提交线索，发布者确认后再私联。</div><label for="clueText">提交线索（演示）</label><textarea id="clueText" rows="3" placeholder="例如：今早在文新街道口看到一只很像的橘猫，往南跑了…"></textarea>
-<label for="clueFamSel">关联族系（上传时可选）</label><select id="clueFamSel"><option value="">无关联（默认）</option><option>花花组</option><option>停车场组</option><option>煤球组</option><option>桥洞组</option></select>
-<label for="clueFamRel">与族系内哪只的关系（可选，最多20字）</label><input type="text" id="clueFamRel" maxlength="20" placeholder="例如：花花的宝宝 / 疑似同窝">
-<p class="hint">族系关联仅作为发布者审核线索，演示态不自动写入家谱；正式版需发布者权限校验后才可写入家谱关系。</p>
 <span id="clueImgLabel" style="display:block;font-size:13px;color:var(--mut);margin:12px 0 6px">线索图片（可选，仅发布者可见）</span>
 <div class="drop" id="dropZone" tabindex="0" role="button" aria-labelledby="clueImgLabel dropTitle" aria-describedby="dropHint">
 <div class="big" aria-hidden="true">📷</div><div class="t1" id="dropTitle">点击选择图片，或把图片拖到这里</div><div class="t2" id="dropHint">支持 JPG / PNG / WebP，单张不超过 5MB · 选图后可预览、更换或移除</div></div>
@@ -123,15 +121,32 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}input[type
 </div></section>
 <section id="wall"><h2>3 · 列表：所有视口保持 4 列（手机小密度收口）</h2><p class="sub">按 Lee 反馈，桌面/平板/手机均保持 4 列。手机 4 列的取舍已声明：这是「快扫缩略墙」密度——卡名 12px 单行、辅助信息 10px 单行、间距 6–8px、封面 1:1、只保留 1 个状态徽标（线索数等次要标签手机隐藏），整卡无嵌套按钮、完整信息走详情；360px 无横向滚动，≤340px 极窄屏兜底回退 3 列。家谱墙与寻宠墙共用此网格。</p>
 <div class="grid4" id="petGrid"></div></section>
-<section id="ped"><h2>4 · 流浪家谱卡片墙（点卡看详情，详情里看族系并可加下一代）</h2><p class="sub">点击任意家谱卡进入该动物详情页（弹窗）：详情含头像、状态、关系、依据与置信度；<b>有家族关系的，详情里有「查看族系」按钮，点击展开族系树/关系图；族系面板内可「添加下一代」</b>（停车场 peer 组改为「添加疑似同窝/观察记录」，虚线待核实、不表示亲子确认）。同组重名禁止，高置信度出生登记仅母系/已确认组可用，其余自动降级并提示。新增后同步进入家谱卡片墙与筛选计数。无亲属的单列档案在详情里显示「暂无已知亲属」。</p>
+<section id="ped"><h2>4 · 流浪家谱卡片墙（点卡看详情，详情里看族系并可加下一代）</h2><p class="sub">点击任意家谱卡进入该动物详情页（弹窗）：详情含头像、状态、关系、依据与置信度；<b>有家族关系的，详情里有「查看族系」按钮，点击展开族系树/关系图；族系面板内可「添加下一代」</b>（停车场 peer 组改为「添加疑似同窝/观察记录」，虚线待核实、不表示亲子确认）。同组重名禁止，高置信度出生登记仅母系/已确认组可用，其余自动降级并提示。新增后同步进入家谱卡片墙与筛选计数。无亲属的单列档案在详情里显示「暂无已知亲属」。页面下方的「上传动物档案 / 发布」表单可选择关联族系（线索表单不加族系）。</p>
 <div class="legend" aria-label="关系图例"><span class="tag">图例：</span><span class="tag green">妈妈</span><span class="tag" style="background:#eaf2ff;color:#2b5cb8">宝宝</span><span class="tag" style="background:#fff3d6;color:#8a6408">同窝</span><span class="tag" style="background:#f1eafe;color:#6741b8">爸爸</span><span class="hint" style="align-self:center">徽标文字即关系说明，读屏可读</span></div>
 <div class="filterbar" id="pedFilters" role="group" aria-label="按关系筛选家谱"><button class="on" data-f="all">全部</button><button data-f="妈妈">妈妈</button><button data-f="宝宝">宝宝</button><button data-f="同窝">同窝</button><button data-f="爸爸">爸爸</button></div>
 <div class="filterbar" role="group" aria-label="家谱密度切换"><button id="densCompact">紧凑</button><button id="densDetail" class="on">详尽</button></div>
 <p class="hint" id="pedCount" aria-live="polite">共 8 只家谱档案 · 点卡片看详情，有亲属的详情里有「查看族系」按钮</p>
-<div class="grid4" id="pedGrid"></div><div class="panel" id="pedEmpty" hidden style="text-align:center;padding:34px 18px"><div style="font-size:40px">🐾</div><h3>这个筛选下还没有家谱档案</h3><p class="hint">可以清除筛选看全部家谱、载入示例，或标记第一只流浪猫开始建谱。</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="pedClear">清除筛选</button><button class="btn ghost" id="pedExample">载入示例家谱</button><button class="btn ghost" id="pedAdd">添加流浪标记</button></div><div class="msg" id="pedMsg" aria-live="polite"></div></div></section>
-<section id="score"><h2>5 · Gemini 设计评分（参与评分与挑刺）</h2><p class="sub">Gemini 在「PetButler 演示页评审」对话中多轮挑刺并复评（2027-01-02）：综合已确认 9.7/10。本轮 Lee 要求族系内加下一代、上传时加族系选择，Gemini 挑刺指出 peer 组须改名疑似记录、重名与置信度一致性校验、线索族系仅供审核不自动入谱、校验顺序解耦等，本版已按此落地，下为更新后按同一维度分数，待 Gemini 复评确认。</p>
+<div class="grid4" id="pedGrid"></div><div class="panel" id="pedEmpty" hidden style="text-align:center;padding:34px 18px"><div style="font-size:40px">🐾</div><h3>这个筛选下还没有家谱档案</h3><p class="hint">可以清除筛选看全部家谱、载入示例，或标记第一只流浪猫开始建谱。</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="pedClear">清除筛选</button><button class="btn ghost" id="pedExample">载入示例家谱</button><button class="btn ghost" id="pedAdd">添加流浪标记</button></div><div class="msg" id="pedMsg" aria-live="polite"></div></div>
+<form class="panel addGenForm" id="pubForm" hidden style="margin-top:14px">
+<h3 id="pubTitle" tabindex="-1" style="margin:0 0 4px;font-size:17px">上传动物档案 / 发布</h3>
+<p class="hint" style="margin:0">正式版需登录发布者权限；演示为本地内存状态，刷新不保留。族系只在这里选，线索表单不加族系。</p>
+<label>关联族系（发布时选择）</label><div class="radios" role="radiogroup" aria-label="关联族系">
+<label><input type="radio" name="pubFam" value="new" checked>无关联（新建族系）</label><label><input type="radio" name="pubFam" value="花花组">加入花花组</label><label><input type="radio" name="pubFam" value="停车场组">加入停车场组</label><label><input type="radio" name="pubFam" value="煤球组">加入煤球组</label><label><input type="radio" name="pubFam" value="桥洞组">加入桥洞组</label></div>
+<label for="pubNewGroup">新族系名（选无关联新建时用，留空默认以名字+组）</label><input type="text" id="pubNewGroup" maxlength="12" placeholder="例如：巷口组">
+<label for="pubRel">关联对象（组内已有动物名，可选，如花花）</label><input type="text" id="pubRel" maxlength="12" placeholder="可选，填了必须与所选族系成员一致">
+<div class="row"><div><label for="pubName">动物名字（必填）</label><input type="text" id="pubName" maxlength="12" placeholder="例如：小奶糕"></div><div><label for="pubBreed">品种（可选）</label><input type="text" id="pubBreed" maxlength="12" placeholder="流浪猫"></div><div><label for="pubLoc">标记地点（可选）</label><input type="text" id="pubLoc" maxlength="20" placeholder="文新街道口"></div></div>
+<label>状态</label><div class="radios" role="radiogroup" aria-label="动物状态">
+<label><input type="radio" name="pubStatus" value="宝宝 · 待领养" checked>宝宝·待领养</label><label><input type="radio" name="pubStatus" value="宝宝 · 观察中">宝宝·观察中</label><label><input type="radio" name="pubStatus" value="同窝 · 已标记">同窝·已标记</label><label><input type="radio" name="pubStatus" value="妈妈 · 已绝育">妈妈·已绝育</label></div>
+<label>依据与置信度</label><div class="radios" role="radiogroup" aria-label="依据与置信度">
+<label><input type="radio" name="pubBasis" value="出生登记，置信度高" checked>出生登记·高</label><label><input type="radio" name="pubBasis" value="同窝登记，置信度中">同窝登记·中</label><label><input type="radio" name="pubBasis" value="邻居指认，置信度低">邻居指认·低</label></div>
+<p class="hint">停车场组为观察关系：选出生登记高置信度将自动降级为低并提示；同组内禁止完全重名。</p>
+<div class="msg" id="pubMsg" role="alert" aria-live="polite"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="submit" class="btn" id="pubSubmit">发布档案</button><button type="button" class="btn ghost" id="pubCancel">取消</button></div>
+</form>
+<div style="margin-top:12px"><button class="btn ghost" id="pubOpen">+ 上传动物档案 / 发布（可选关联族系）</button></div></section>
+<section id="score"><h2>5 · Gemini 设计评分（参与评分与挑刺）</h2><p class="sub">Gemini 在「PetButler 演示页评审」对话中多轮挑刺并复评（2027-01-02）：综合已确认 9.7/10。本轮 Lee 要求族系内加下一代、上传档案时加族系选择（线索表单不加族系），Gemini 挑刺指出 peer 组须改名疑似记录、重名与置信度一致性校验等，本版已按此落地，下为更新后按同一维度分数，待 Gemini 复评确认。</p>
 <div class="panel" id="scorePanel"></div></section>
-<p class="foot">验收路径（确认后执行）：改 ABRAHAM-3178/petbutler 后端（账密接口、邮箱验证码、线索图片接口、公开接口剥离、家谱关系接口）与 ABRAHAM-3178/petbutler-demo 前端 → 部署 petbutler.win → 用测试账号实测注册验证设密码/账密登录/忘记找回/带图线索/桌面与手机宽度/点卡看详情看族系加下一代/上传关联族系各一遍。<br>本演示页不接真实接口、不收集真实账号密码；演示验证码仅在本地页面生成显示，正式版经邮件发送。本地图片仅用 URL.createObjectURL 预览，移除/提交时立即 revoke 清理；新增下一代与线索族系关联均为本地内存演示状态，刷新不保留。</p>
+<p class="foot">验收路径（确认后执行）：改 ABRAHAM-3178/petbutler 后端（账密接口、邮箱验证码、线索图片接口、公开接口剥离、家谱关系接口）与 ABRAHAM-3178/petbutler-demo 前端 → 部署 petbutler.win → 用测试账号实测注册验证设密码/账密登录/忘记找回/带图线索/桌面与手机宽度/点卡看详情看族系加下一代/发布档案关联族系各一遍。<br>本演示页不接真实接口、不收集真实账号密码；演示验证码仅在本地页面生成显示，正式版经邮件发送。本地图片仅用 URL.createObjectURL 预览，移除/提交时立即 revoke 清理；新增下一代、发布档案与线索均为本地内存演示状态，刷新不保留。</p>
 </div>
 <div class="modal" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
 <div class="sheet">
@@ -167,8 +182,8 @@ $('rg-btn').onclick=e=>{const btn=e.currentTarget;if(btn.disabled)return;if(!rgV
 let fgCode='';
 $('fg-send').onclick=()=>{const em=$('fg-email').value.trim();if(!emailOk(em)){msg('authMsg','请输入邮箱',0);$('fg-email').focus();return}fgCode=String(Math.floor(100000+Math.random()*900000));startCount($('fg-send'),'fg-count');msg('authMsg','若已注册，验证码已发送。演示验证码：'+fgCode+'（正式版经邮件发送，10 分钟有效）',1);$('fg-code').focus()};
 $('fg-btn').onclick=e=>{const btn=e.currentTarget;if(btn.disabled)return;if(!fgCode||$('fg-code').value.trim()!==fgCode){msg('authMsg','验证码错误或已过期，请重新发送',0);$('fg-code').focus();return}if(!pwOk($('fg-pw').value)){msg('authMsg','新密码至少 8 位，需含字母和数字',0);$('fg-pw').focus();return}fgCode='';stopCount($('fg-send'),'fg-count');lockBtn(btn,900,'重置中…');msg('authMsg','演示：正式版重置密码并使旧会话失效，自动登录',1)};
-let clues=[{who:'邻居小王',when:'今天 09:12',text:'文新街道口看到一只很像的橘猫，往南跑了，尾巴有环纹。',img:'',status:'待核实',fam:'',famRel:''},{who:'门卫大叔',when:'昨天 21:40',text:'小区东门车底疑似有橘猫，已放了水。',img:'',status:'待核实',fam:'',famRel:''}];
-function renderClues(){$('clueCount').textContent=clues.length;$('clueList').innerHTML=clues.map((c,i)=>{const famTag=c.fam?'<span class="tag" title="关联族系：'+esc(c.fam+(c.famRel?' · '+c.famRel:''))+'，仅供发布者审核">关联：'+esc(c.fam+(c.famRel?' · '+c.famRel:''))+'</span>':'';return '<div class="clue"><div class="thumb" '+(c.img?'tabindex="0" role="button" aria-label="放大查看线索图片" data-lb="'+i+'"':'')+'>'+(c.img?'<img src="'+c.img+'" alt="线索图片（仅发布者可见）" onerror="this.parentNode.textContent=\'🐱\'">':'🐱')+'</div><div><h4>'+esc(c.who)+' <span style="color:var(--mut);font-weight:400;font-size:12px">'+esc(c.when)+'</span></h4><p>'+esc(c.text)+'</p><span class="tag green">仅发布者可见</span><span class="tag">'+esc(c.status)+'</span>'+famTag+'</div></div>'}).join('')||'<p class="hint">暂无线索。</p>'}
+let clues=[{who:'邻居小王',when:'今天 09:12',text:'文新街道口看到一只很像的橘猫，往南跑了，尾巴有环纹。',img:'',status:'待核实'},{who:'门卫大叔',when:'昨天 21:40',text:'小区东门车底疑似有橘猫，已放了水。',img:'',status:'待核实'}];
+function renderClues(){$('clueCount').textContent=clues.length;$('clueList').innerHTML=clues.map((c,i)=>'<div class="clue"><div class="thumb" '+(c.img?'tabindex="0" role="button" aria-label="放大查看线索图片" data-lb="'+i+'"':'')+'>'+(c.img?'<img src="'+c.img+'" alt="线索图片（仅发布者可见）" onerror="this.parentNode.textContent=\'🐱\'">':'🐱')+'</div><div><h4>'+esc(c.who)+' <span style="color:var(--mut);font-weight:400;font-size:12px">'+esc(c.when)+'</span></h4><p>'+esc(c.text)+'</p><span class="tag green">仅发布者可见</span><span class="tag">'+esc(c.status)+'</span></div></div>').join('')||'<p class="hint">暂无线索。</p>'}
 renderClues();
 let lastThumb=null;
 function openLb(i,el){const c=clues[i];if(!c||!c.img)return;lastThumb=el||null;$('lightboxImg').src=c.img;$('lightboxCap').textContent=c.who+' · '+c.when+'：'+c.text;$('lightbox').hidden=false;$('lightboxClose').focus()}
@@ -189,7 +204,7 @@ $('dropZone').addEventListener('drop',e=>{e.preventDefault();$('dropZone').class
 $('clueImg').addEventListener('change',e=>handleFile(e.target.files[0]));
 $('imgChange').onclick=()=>$('clueImg').click();
 $('imgRemove').onclick=()=>{clearImg(true);$('dropZone').hidden=false;msg('clueMsg','已移除图片，可重新选择',1)};
-$('clueBtn').onclick=e=>{const btn=e.currentTarget;if(btn.disabled)return;const t=$('clueText').value.trim();if(!t&&!clueImgUrl){msg('clueMsg','请填写线索或选择图片',0);$('clueText').focus();return}const fam=$('clueFamSel').value,famRel=$('clueFamRel').value.trim().slice(0,20);clues.unshift({who:'我（演示）',when:'刚刚',text:t||('（附图片线索：'+clueImgName+'）'),img:clueImgUrl,status:'待核实',fam:fam,famRel:famRel});renderClues();$('clueText').value='';$('clueFamSel').value='';$('clueFamRel').value='';clueImgUrl='';clueImgName='';$('clueImg').value='';$('imgPreview').hidden=true;$('dropZone').hidden=false;lockBtn(btn,700,'提交中…');let m='已提交：仅进入发布者收件箱，公开页不展示图片与联系方式。';if(fam){m+='已记录关联族系「'+fam+'」'+(famRel?'（'+famRel+'）':'')+'，仅供发布者审核，演示态不自动写入家谱。'}msg('clueMsg',m,1)};
+$('clueBtn').onclick=e=>{const btn=e.currentTarget;if(btn.disabled)return;const t=$('clueText').value.trim();if(!t&&!clueImgUrl){msg('clueMsg','请填写线索或选择图片',0);$('clueText').focus();return}clues.unshift({who:'我（演示）',when:'刚刚',text:t||('（附图片线索：'+clueImgName+'）'),img:clueImgUrl,status:'待核实'});renderClues();$('clueText').value='';clueImgUrl='';clueImgName='';$('clueImg').value='';$('imgPreview').hidden=true;$('dropZone').hidden=false;lockBtn(btn,700,'提交中…');msg('clueMsg','已提交：仅进入发布者收件箱，公开页不展示图片与联系方式。',1)};
 const pets=[['橘子猫','橘猫','西湖区·文新街道','寻找中','red'],['短腿狗','柯基','滨江区·长河街道','寻找中','red'],['警长猫','奶牛猫','拱墅区·祥符街道','已回家','green'],['豆豆','英短','临平区·南苑街道','寻找中','red'],['大黄','中华田园犬','临平区·东湖街道','已回家','green'],['咪咪','三花猫','余杭区·五常街道','寻找中','red'],['阿旺','边牧','萧山区·北干街道','寻找中','red'],['雪球','白猫','上城区·清波街道','已回家','green']];
 const faces=['🐱','🐶','🐱','🐈','🐕','🐱','🐶','🐈‍⬛'];
 $('petGrid').innerHTML=pets.map((p,i)=>'<article class="card"><div class="face" aria-hidden="true">'+faces[i]+'</div><div class="bd"><h3>'+p[0]+'</h3><p>'+p[1]+' · '+p[2]+'</p><span class="tag '+p[4]+'">'+p[3]+'</span><span class="tag extra">线索 '+(i%3)+' 条</span></div></article>').join('');
@@ -256,12 +271,36 @@ function applyFilter(f){curFilter=f;document.querySelectorAll('#pedFilters butto
 function pedFilter(f){if(!$('detailModal').hidden)closeDetail();clearPedFocus();const n=applyFilter(f);if(n===0)$('pedClear').focus()}
 document.querySelectorAll('#pedFilters button').forEach(b=>b.onclick=()=>pedFilter(b.dataset.f));
 $('pedClear').onclick=()=>{pedFilter('all');msg('pedMsg','已清除筛选，显示全部家谱档案',1)};
+function openPubForm(){$('pubForm').hidden=false;$('pubForm').scrollIntoView({behavior:'smooth',block:'start'});$('pubTitle').focus()}
+$('pedAdd').onclick=()=>{msg('pedMsg','已打开下方「上传动物档案 / 发布」表单，可选关联族系',1);openPubForm()};
+$('pubOpen').onclick=openPubForm;
+$('pubCancel').onclick=()=>{$('pubForm').hidden=true;$('pubOpen').focus()};
+$('pubForm').addEventListener('submit',e=>{e.preventDefault();const pm=t=>{const el=$('pubMsg');el.textContent=t;el.className='msg '+(t.indexOf('已发布')===0?'ok':'err')};
+const nameEl=$('pubName'),name=nameEl.value.trim().slice(0,12);
+if(!name){pm('请填写动物名字（必填）');nameEl.focus();return}
+const famSel=(document.querySelector('input[name="pubFam"]:checked')||{}).value||'new';
+const status=(document.querySelector('input[name="pubStatus"]:checked')||{}).value||'宝宝 · 待领养';
+let basis=(document.querySelector('input[name="pubBasis"]:checked')||{}).value||'出生登记，置信度高';
+const breed=$('pubBreed').value.trim()||'流浪猫',loc=$('pubLoc').value.trim()||'文新街道口',relObj=$('pubRel').value.trim().slice(0,12);
+let group,isNewGroup=false;
+if(famSel==='new'){group=$('pubNewGroup').value.trim().slice(0,12)||(name+'组');if(famData[group]||peds.some(p=>p[5]===group)){pm('族系名「'+group+'」已存在，请改名或选择加入已有族系');$('pubNewGroup').focus();return}isNewGroup=true}
+else{group=famSel}
+if(peds.some(p=>p[5]===group&&p[0]===name)){pm('同组内已有「'+name+'」，禁止完全重名，请换个名字');nameEl.focus();return}
+if(relObj&&!peds.some(p=>p[5]===group&&p[0]===relObj)){pm('关联对象「'+relObj+'」不在所选族系「'+group+'」中，请核对名字或留空');$('pubRel').focus();return}
+let note='';
+if(group==='停车场组'&&basis.indexOf('出生登记')===0){basis='邻居指认，置信度低';note='出生登记高置信度仅母系/已确认组可用，已自动降级为邻居指认低置信度。'}
+const basisText='依据：'+basis+(relObj?'（关联：'+relObj+'）':'');
+peds.push([name,breed,status,loc,basisText,group]);
+if(isNewGroup){famData[group]={type:'kids',root:name,kids:[],note:'新建族系档案（'+group+'），待补充关联记录后成树。本图为登记/观察关系示意，非 DNA 鉴定结论。'}}
+else if(famData[group]){famData[group].kids.push(name)}
+renderPeds();applyFilter(curFilter);if(!isNewGroup)highlightGroup(group);
+pm('已发布「'+name+'」到'+group+(relObj?'，关联对象：'+relObj:'')+'，家谱卡片墙已同步更新（本地内存演示状态，刷新不保留）。'+note);
+$('pubName').value='';$('pubBreed').value='';$('pubLoc').value='';$('pubRel').value='';$('pubNewGroup').value='';nameEl.focus()});
 $('pedExample').onclick=()=>{pedFilter('all');msg('pedMsg','已载入示例家谱：含妈妈/宝宝/同窝关系',1)};
-$('pedAdd').onclick=()=>msg('pedMsg','演示：正式版将打开流浪标记表单，标记后在此建谱（空状态三动作已可点）',1);
 $('densCompact').onclick=()=>{$('pedGrid').classList.add('compact');$('densCompact').classList.add('on');$('densDetail').classList.remove('on');$('pedCount').textContent='紧凑模式：已隐藏依据与节点计数，卡片只保留头像/关系/状态，点卡仍可看详情与族系'};
 $('densDetail').onclick=()=>{$('pedGrid').classList.remove('compact');$('densDetail').classList.add('on');$('densCompact').classList.remove('on');$('pedCount').textContent='共 '+peds.length+' 只家谱档案 · 点卡片看详情，有亲属的详情里有「查看族系」按钮'};
-const scores=[['账密登录/注册/找回',9.6,'与新视觉变量对齐，注册发码倒计时+验证后设密码+邮箱变更锁回全流程复测通过','96%'],['线索收件箱与公开隔离',9.7,'拖拽上传+校验闭环未回退；上传表单新增关联族系（仅供发布者审核、限长纯文本渲染、收件箱徽标截断带title，演示态不自动写入家谱）','97%'],['列表：全视口4列（含手机）',9.45,'手机保持4列并声明快扫取舍，桌面实测4列；扣分项仍为缺360/390真机视口实测（CSS断点记账，不虚报）','95%'],['家谱：详情族系与加下一代',9.9,'点卡进详情→查看族系树→添加下一代（peer组改疑似同窝观察记录、重名禁止、高置信出生登记自动降级提示），新增同步进卡片墙/筛选计数/树节点，焦点与Esc闭环','99%']];
-$('scorePanel').innerHTML=scores.map(s=>'<div class="score"><div style="flex:none;width:170px;min-width:0"><span>'+s[0]+'</span><small>'+s[2]+'</small></div><div class="bar"><i style="width:'+s[3]+'"></i></div><b>'+s[1]+'/10</b></div>').join('')+'<p class="hint" style="margin:12px 0 0">综合约 9.75/10（Gemini 上轮复评确认值 9.7，本轮加下一代+上传关联后按同一维度预计 9.75，待 Gemini 复评确认）。依据：Gemini「PetButler 演示页评审」对话（2027-01-02）多轮挑刺与复评；正式改仓并部署 petbutler.win 验收后将按同一维度复评，演示分不等于正式站已上线。</p>';
+const scores=[['账密登录/注册/找回',9.6,'与新视觉变量对齐，注册发码倒计时+验证后设密码+邮箱变更锁回全流程复测通过','96%'],['线索收件箱与公开隔离',9.7,'拖拽上传+校验闭环未回退；线索表单不加族系（按 Lee 补充），公开态无原图与联系方式节点','97%'],['列表：全视口4列（含手机）',9.45,'手机保持4列并声明快扫取舍，桌面实测4列；扣分项仍为缺360/390真机视口实测（CSS断点记账，不虚报）','95%'],['家谱：详情族系、加下一代与发布关联',9.9,'点卡进详情→查看族系树→添加下一代（peer组改疑似同窝观察记录、重名禁止、高置信自动降级）；上传动物档案/发布表单可选关联族系（单选、新建组、关联对象校验），线索表单不加族系','99%']];
+$('scorePanel').innerHTML=scores.map(s=>'<div class="score"><div style="flex:none;width:170px;min-width:0"><span>'+s[0]+'</span><small>'+s[2]+'</small></div><div class="bar"><i style="width:'+s[3]+'"></i></div><b>'+s[1]+'/10</b></div>').join('')+'<p class="hint" style="margin:12px 0 0">综合约 9.75/10（Gemini 上轮复评确认值 9.7，本轮加下一代+发布档案关联族系后按同一维度预计 9.75，待 Gemini 复评确认）。依据：Gemini「PetButler 演示页评审」对话（2027-01-02）多轮挑刺与复评；正式改仓并部署 petbutler.win 验收后将按同一维度复评，演示分不等于正式站已上线。</p>';
 </script>
 </body>
 </html>
