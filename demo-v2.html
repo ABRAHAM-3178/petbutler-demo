@@ -40,7 +40,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}input[type
 .drop{border:2px dashed #d9c8ae;border-radius:14px;background:#fffaf4;padding:18px 14px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
 .drop:hover,.drop.over{border-color:var(--red);background:#fff1ec}
 .drop .big{font-size:30px;line-height:1}.drop .t1{font-size:14px;font-weight:700;margin-top:8px}.drop .t2{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.6}
-.preview{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.preview{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}.preview[hidden]{display:none}
 .preview img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:#fdf0e7}
 .preview .fn{font-size:13px;font-weight:700;overflow-wrap:anywhere}.preview .fs{font-size:12px;color:var(--mut);margin-top:2px}
 .preview .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.preview .acts .btn{padding:6px 12px;min-height:38px;font-size:13px}
@@ -92,7 +92,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}input[type
 <section id="auth"><h2>1 · 账密登录 / 注册验证设密码 / 忘记密码找回</h2><p class="sub">演示为前端交互稿（本地校验，演示验证码仅本页显示），正式版走后端：密码 PBKDF2 哈希存储、验证码 10 分钟过期且一次性、发送 60 秒冷却、重置后旧会话失效。页签支持左右键切换，切换保留已填草稿；错误提示以 role="alert" 播报并聚焦到出错字段。本区块与全页共用同一套圆角/焦点环/间距变量。</p>
 <div class="panel" style="max-width:560px">
 <div class="tabs" id="authTabs" role="tablist" aria-label="登录注册方式"><button class="on" role="tab" id="tab-login" aria-selected="true" aria-controls="f-login" data-t="login">账密登录</button><button role="tab" id="tab-reg" aria-selected="false" aria-controls="f-reg" data-t="reg" tabindex="-1">注册并设密码</button><button role="tab" id="tab-forgot" aria-selected="false" aria-controls="f-forgot" data-t="forgot" tabindex="-1">忘记密码找回</button></div>
-<div id="f-login" role="tabpanel" aria-labelledby="tab-login"><label for="li-email">邮箱</label><input type="email" id="li-email" autocomplete="email" inputmode="email" placeholder="you@example.com"><label for="li-pw">密码</label><div class="pwrow"><input type="password" id="li-pw" autocomplete="current-password" placeholder="至少 8 位，含字母和数字"><button type="button" class="btn ghost" data-pwtoggle="li-pw" aria-pressed="false" aria-label="显示或隐藏登录密码">显示</button></div><div class="row" style="margin-top:14px"><button class="btn" id="li-btn">登录</button><button class="btn ghost" id="li-forgot">忘记密码？</button></div><p class="hint">正式规则：密码错误统一提示「邮箱或密码不正确」，不暴露邮箱是否注册；连续失败将把限频。</p></div>
+<div id="f-login" role="tabpanel" aria-labelledby="tab-login"><label for="li-email">邮箱</label><input type="email" id="li-email" autocomplete="email" inputmode="email" placeholder="you@example.com"><label for="li-pw">密码</label><div class="pwrow"><input type="password" id="li-pw" autocomplete="current-password" placeholder="至少 8 位，含字母和数字"><button type="button" class="btn ghost" data-pwtoggle="li-pw" aria-pressed="false" aria-label="显示或隐藏登录密码">显示</button></div><div class="row" style="margin-top:14px"><button class="btn" id="li-btn">登录</button><button class="btn ghost" id="li-forgot">忘记密码？</button></div><p class="hint">正式规则：密码错误统一提示「邮箱或密码不正确」，不暴露邮箱是否注册；连续失败将限频。</p></div>
 <div id="f-reg" role="tabpanel" aria-labelledby="tab-reg" hidden>
 <div class="steps" aria-label="注册步骤"><span class="step on" id="rg-step1" aria-current="step">1 填邮箱发码</span><span class="step" id="rg-step2">2 验证邮箱</span><span class="step" id="rg-step3">3 设置密码</span></div>
 <label for="rg-email">邮箱</label><input type="email" id="rg-email" autocomplete="email" inputmode="email" placeholder="you@example.com">
@@ -189,7 +189,7 @@ $('dropZone').addEventListener('drop',e=>{e.preventDefault();$('dropZone').class
 $('clueImg').addEventListener('change',e=>handleFile(e.target.files[0]));
 $('imgChange').onclick=()=>$('clueImg').click();
 $('imgRemove').onclick=()=>{clearImg(true);$('dropZone').hidden=false;msg('clueMsg','已移除图片，可重新选择',1)};
-$('clueBtn').onclick=e=>{const btn=e.currentTarget;if(btn.disabled)return;const t=$('clueText').value.trim();if(!t&&!clueImgUrl){msg('clueMsg','请填写线索或选择图片',0);$('clueText').focus();return}const fam=$('clueFamSel').value,famRel=$('clueFamRel').value.trim().slice(0,20);clues.unshift({who:'我（演示）',when:'刚刚',text:t||('（附图片线索：'+clueImgName+'）'),img:clueImgUrl,status:'待核实',fam:fam,famRel:famRel});renderClues();$('clueText').value='';$('clueFamSel').value='';$('clueFamRel').value='';clueImgUrl='';clueImgName='';$('clueImg').value='';$('imgPreview').hidden=true;$('dropZone').hidden=false;lockBtn(btn,700,'提交中…');msg('clueMsg','已提交：仅进入发布者收件箱，公开页不展示图片与联系方式'+(fam?('。已记录关联族系「'+fam+'」'+(famRel?'（'+famRel+'）':'')+'，仅供发布者审核，演示态不自动写入家谱')+'.',1)};
+$('clueBtn').onclick=e=>{const btn=e.currentTarget;if(btn.disabled)return;const t=$('clueText').value.trim();if(!t&&!clueImgUrl){msg('clueMsg','请填写线索或选择图片',0);$('clueText').focus();return}const fam=$('clueFamSel').value,famRel=$('clueFamRel').value.trim().slice(0,20);clues.unshift({who:'我（演示）',when:'刚刚',text:t||('（附图片线索：'+clueImgName+'）'),img:clueImgUrl,status:'待核实',fam:fam,famRel:famRel});renderClues();$('clueText').value='';$('clueFamSel').value='';$('clueFamRel').value='';clueImgUrl='';clueImgName='';$('clueImg').value='';$('imgPreview').hidden=true;$('dropZone').hidden=false;lockBtn(btn,700,'提交中…');let m='已提交：仅进入发布者收件箱，公开页不展示图片与联系方式。';if(fam){m+='已记录关联族系「'+fam+'」'+(famRel?'（'+famRel+'）':'')+'，仅供发布者审核，演示态不自动写入家谱。'}msg('clueMsg',m,1)};
 const pets=[['橘子猫','橘猫','西湖区·文新街道','寻找中','red'],['短腿狗','柯基','滨江区·长河街道','寻找中','red'],['警长猫','奶牛猫','拱墅区·祥符街道','已回家','green'],['豆豆','英短','临平区·南苑街道','寻找中','red'],['大黄','中华田园犬','临平区·东湖街道','已回家','green'],['咪咪','三花猫','余杭区·五常街道','寻找中','red'],['阿旺','边牧','萧山区·北干街道','寻找中','red'],['雪球','白猫','上城区·清波街道','已回家','green']];
 const faces=['🐱','🐶','🐱','🐈','🐕','🐱','🐶','🐈‍⬛'];
 $('petGrid').innerHTML=pets.map((p,i)=>'<article class="card"><div class="face" aria-hidden="true">'+faces[i]+'</div><div class="bd"><h3>'+p[0]+'</h3><p>'+p[1]+' · '+p[2]+'</p><span class="tag '+p[4]+'">'+p[3]+'</span><span class="tag extra">线索 '+(i%3)+' 条</span></div></article>').join('');
@@ -228,7 +228,7 @@ famData[group].kids.push(name);
 renderPeds();applyFilter(curFilter);highlightGroup(group);
 $('famRegion').innerHTML=renderFam(group,name);bindAddGen(group);
 setFamLive('已添加「'+name+'」到'+group+'，族系图与家谱卡片墙已同步更新'+(note?' '+note:''));
-if(note)ngm(note);const t=$('famTitle');if(t)t.focus()})}
+if(note){const el=$('ngMsg');if(el){el.textContent=note;el.className='msg err'}}const t=$('famTitle');if(t)t.focus()})}
 let lastCard=null,currentGroup='',currentAnimal='',curFilter='all';
 function clearPedFocus(){$('pedGrid').querySelectorAll('.ped').forEach(c=>{c.classList.remove('hl','dim')});$('pedCount').textContent='共 '+peds.length+' 只家谱档案 · 点卡片看详情，有亲属的详情里有「查看族系」按钮'}
 function highlightGroup(g){$('pedGrid').querySelectorAll('.ped').forEach(c=>{const on=c.dataset.group===g;c.classList.toggle('hl',on);c.classList.toggle('dim',!on)})}
