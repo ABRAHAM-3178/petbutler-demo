@@ -175,3 +175,74 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 ;(function(){"use strict";var css5=".pbup-face img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}.pbup-acard{overflow:hidden}";function ap5(){try{var imgs=[];var im=document.querySelectorAll('main article img');for(var i=0;i<im.length;i++){if(im[i].src)imgs.push(im[i].src);}var faces=document.querySelectorAll('#pbupPed .pbup-face');for(var j=0;j<faces.length;j++){if(!faces[j].querySelector('img')&&imgs.length){var img=document.createElement('img');img.src=imgs[j%imgs.length];img.alt='宠物真实照片';img.loading='lazy';faces[j].textContent='';faces[j].appendChild(img);}}var cards=document.querySelectorAll('#pbupPed .pbup-acard');var gids=[];for(var k=0;k<cards.length;k++){var g=cards[k].getAttribute('data-gid')||'';if(gids.indexOf(g)<0)gids.push(g);}if(gids.length>2){var keep=gids.slice(0,2);for(var m=0;m<cards.length;m++){var gg=cards[m].getAttribute('data-gid')||'';if(keep.indexOf(gg)<0)cards[m].style.display='none';}var heads=document.querySelectorAll('#pbupPed .pbup-gh');for(var h=0;h<heads.length;h++){var nx=heads[h].nextElementSibling;var vis=false;if(nx){var cc=nx.querySelectorAll('.pbup-acard');for(var q=0;q<cc.length;q++){if(cc[q].style.display!=='none')vis=true;}}if(!vis)heads[h].style.display='none';}}}catch(e){}}function boot5(){if(!document.getElementById('pbLeeFix5')){var s=document.createElement('style');s.id='pbLeeFix5';s.textContent=css5;document.head.appendChild(s);}ap5();setInterval(ap5,1200);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot5);else boot5();})();
 /* Lee 第六版：按卡片家族标签只留2个家族/族系节点与详情换真实照片 */
 ;(function(){"use strict";var css6=".av img{width:56px!important;height:56px!important;object-fit:cover!important;border-radius:10px!important;display:block}";function ap6(){try{var imgs=[];var im=document.querySelectorAll('main article img');for(var i=0;i<im.length;i++){if(im[i].src)imgs.push(im[i].src);}var avs=document.querySelectorAll('#pbupPed .av,#pbupPedDetail .pbup-face');for(var j=0;j<avs.length;j++){if(!avs[j].querySelector('img')&&imgs.length){var img=document.createElement('img');img.src=imgs[(j+3)%imgs.length];img.alt='宠物真实照片';img.loading='lazy';avs[j].textContent='';avs[j].appendChild(img);}}var cards=document.querySelectorAll('#pbupPed .pbup-acard');var tags=[];for(var k=0;k<cards.length;k++){var tg=cards[k].querySelector('.pbup-tag');var gn=tg?(tg.textContent||'').trim():'';if(tags.indexOf(gn)<0)tags.push(gn);}if(tags.length>2){var keep=tags.slice(0,2);for(var m=0;m<cards.length;m++){var t2=cards[m].querySelector('.pbup-tag');var g2=t2?(t2.textContent||'').trim():'';if(keep.indexOf(g2)<0)cards[m].style.display='none';}}}catch(e){}}function boot6(){if(!document.getElementById('pbLeeFix6')){var s=document.createElement('style');s.id='pbLeeFix6';s.textContent=css6;document.head.appendChild(s);}ap6();setInterval(ap6,1200);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot6);else boot6();})();
+/* Lee 第七版（双9.0方案）：轮播24h倒序、待确认真实、档案合并、手机桌面四列、搜索黑框390居中 */
+;(function(){"use strict";
+var css7=".grid,#wall-list,.pbup-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.pb-vortex{width:min(100%,390px)!important;margin-left:auto!important;margin-right:auto!important}";
+function inject7(){if(document.getElementById("pbLee7"))return;var s=document.createElement("style");s.id="pbLee7";s.textContent=css7;document.head.appendChild(s)}
+function hoursOf(t){t=t||"";var m=/([0-9]+)小时前/.exec(t);if(m)return parseInt(m[1],10);if(/刚刚|分钟前/.test(t))return 0;var d=/([0-9]+)天前/.exec(t);if(d)return parseInt(d[1],10)*24;return 999}
+function inCarousel(el){var n=el;for(var i=0;i<6&&n;i++){n=n.parentElement;if(n&&n.tagName==="SECTION"&&n.textContent.indexOf("轮播")>=0)return true}return false}
+function sortByHours(els){var arr=[];for(var i=0;i<els.length;i++)arr.push({el:els[i],h:hoursOf(els[i].textContent)});arr.sort(function(a,b){return a.h-b.h});return arr}
+function alreadySorted(parent,sorted){var kids=parent.children,seq=[];for(var i=0;i<kids.length;i++)for(var j=0;j<sorted.length;j++)if(kids[i]===sorted[j].el)seq.push(sorted[j].el);if(seq.length!==sorted.length)return false;for(var k=0;k<seq.length;k++)if(seq[k]!==sorted[k].el)return false;return true}
+function sortCarousel(){
+var all=document.querySelectorAll("main a"),links=[];
+for(var i=0;i<all.length;i++){var t=all[i].textContent||"";if(!/小时前|分钟前|刚刚|天前/.test(t))continue;if(!inCarousel(all[i]))continue;links.push(all[i])}
+if(links.length<2)return;
+var sorted=sortByHours(links),parent=sorted[0].el.parentElement;if(!parent)return;
+for(var j=0;j<sorted.length;j++)sorted[j].el.style.display=sorted[j].h>24?"none":"";
+if(!alreadySorted(parent,sorted)){for(var k=0;k<sorted.length;k++)if(sorted[k].h<=24)parent.appendChild(sorted[k].el)}
+}
+function sortPins(){
+var all=document.querySelectorAll("main button"),btns=[];
+for(var i=0;i<all.length;i++){var t=(all[i].textContent||"").trim();if(!/^[0-9]+[.、]/.test(t))continue;if(!/小时前|分钟前|刚刚|天前/.test(t))continue;btns.push(all[i])}
+if(btns.length<2)return;
+var sorted=sortByHours(btns),parent=sorted[0].el.parentElement;if(!parent)return;
+var n=0;
+for(var j=0;j<sorted.length;j++){var hide=sorted[j].h>24;sorted[j].el.style.display=hide?"none":"";if(!hide){n++;var cur=sorted[j].el.textContent,nt=cur.replace(/^[0-9]+/,String(n));if(nt!==cur)sorted[j].el.textContent=nt}}
+if(!alreadySorted(parent,sorted)){for(var k=0;k<sorted.length;k++)if(sorted[k].h<=24)parent.appendChild(sorted[k].el)}
+}
+function markReal(){
+var arts=document.querySelectorAll("main article");
+for(var i=0;i<arts.length;i++){var tx=arts[i].textContent||"";if(tx.indexOf("真实寻宠")>=0)continue;if(!/小时前|分钟前|刚刚|天前/.test(tx))continue;var chip=document.createElement("span");chip.className="chip";chip.textContent="真实寻宠";var h=arts[i].querySelector("h3");if(h&&h.nextSibling)h.parentElement.insertBefore(chip,h.nextSibling);else if(h)h.parentElement.appendChild(chip);else arts[i].insertBefore(chip,arts[i].firstChild)}
+}
+function markPending(){
+var main=document.querySelector("main");if(!main)return;
+var w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var v=n.nodeValue||"";return v.indexOf("待核实")>=0&&v.indexOf("待确认·待核实")<0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+for(var i=0;i<nodes.length;i++)nodes[i].nodeValue=nodes[i].nodeValue.replace(/待核实/g,"待确认·待核实");
+}
+function mergeArchives(){
+var heads=document.querySelectorAll("main h2,main h3"),ped=null,lost=null;
+for(var i=0;i<heads.length;i++){var t=heads[i].textContent||"";if(!ped&&t.indexOf("宠物档案")>=0)ped=heads[i];if(t.indexOf("我的寻宠档案")>=0)lost=heads[i]}
+if(ped)ped.textContent="我的档案（家谱档案 + 寻宠档案合并）";
+if(!ped||!lost)return;
+var grid=null,el=ped;
+for(var d=0;d<5&&el&&!grid;d++){el=el.parentElement;if(el)grid=el.querySelector(".grid,.pbup-grid")}
+if(!grid||grid.contains(lost))return;
+var sec=null,n=lost;for(var u=0;u<5&&n;u++){n=n.parentElement;if(n&&n.tagName==="SECTION"){sec=n;break}}
+if(!sec)return;
+var arts=sec.querySelectorAll("article");if(!arts.length)return;
+for(var j=0;j<arts.length;j++)grid.appendChild(arts[j]);
+lost.textContent="发布寻宠";
+var sub=sec.querySelectorAll("h3,h4");for(var k=0;k<sub.length;k++){if((sub[k].textContent||"").indexOf("我发布的寻宠帖")>=0)sub[k].style.display="none"}
+}
+var obs=null,timer=null;
+function apply7(){
+var main=document.querySelector("main");
+if(obs&&main)obs.disconnect();
+inject7();
+try{sortCarousel()}catch(e){}
+try{sortPins()}catch(e){}
+try{markReal()}catch(e){}
+try{markPending()}catch(e){}
+try{mergeArchives()}catch(e){}
+if(obs&&main)obs.observe(main,{childList:true,subtree:true,characterData:true});
+}
+function schedule7(){if(timer)return;timer=setTimeout(function(){timer=null;apply7()},150)}
+function boot7(){
+var main=document.querySelector("main");
+if(main&&window.MutationObserver){obs=new MutationObserver(schedule7);obs.observe(main,{childList:true,subtree:true,characterData:true})}
+document.addEventListener("click",function(){setTimeout(apply7,60)},true);
+apply7();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot7);else boot7();
+})();
