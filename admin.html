@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>宠伴一生 管理员后台</title><style>body{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f4f6f8;color:#17202a;margin:0;padding:16px}h1{font-size:20px}h2{font-size:16px;margin:24px 0 8px}.card{background:#fff;border:1px solid #dfe4ea;border-radius:10px;padding:14px;margin:12px 0;overflow-x:auto}input,button{font-size:15px;padding:8px 10px;margin:4px 4px 4px 0;border-radius:6px;border:1px solid #b9c2cc}button{background:#1677ff;color:#fff;border-color:#1677ff;cursor:pointer}button.gray{background:#fff;color:#333;border-color:#b9c2cc}button.danger{background:#d92d20;border-color:#d92d20}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #e5e9ee;padding:6px 8px;text-align:left;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.num{font-size:24px;font-weight:700}.ok{color:#067647}.bad{color:#d92d20}.bar{height:8px;background:#1677ff;border-radius:4px;min-width:2px}.muted{color:#667085;font-size:13px}.hidden{display:none}</style></head><body>
+<h1>宠伴一生 · 管理员后台</h1>
+<div class="card" id="loginCard"><b>管理员登录</b><div class="muted">仅白名单邮箱 + 邮箱验证码登录，不使用明文密码。验证码 10 分钟有效，页面不会保存验证码。</div><div><input id="email" type="email" value="1961896030@qq.com" style="width:260px" placeholder="管理员邮箱"><button id="sendBtn">发送验证码</button></div><div><input id="code" inputmode="numeric" placeholder="6 位验证码" maxlength="6"><button id="loginBtn">登录后台</button></div><div id="loginMsg" class="muted"></div></div>
+<div id="main" class="hidden">
+<div class="card"><button id="refreshBtn">刷新数据</button><button id="logoutBtn" class="gray">退出登录</button> <span id="msg" class="muted"></span></div>
+<h2>服务与额度</h2><div class="card" id="statusBox">加载中…</div>
+<h2>数据概览（最近 14 天趋势，UTC 日期）</h2><div class="grid" id="statGrid"></div><div class="card" id="trendBox"></div>
+<h2>审批队列</h2><div class="card" id="queueBox">加载中…</div>
+<h2>寻宠记录（脱敏）</h2><div class="card" id="recordsBox"></div>
+<h2>全部寻宠（脱敏）</h2><div class="card" id="lostBox"></div>
+<h2>线索留言（脱敏）</h2><div class="card" id="cluesBox"></div>
+<h2>用户（脱敏，点详情查看）</h2><div class="card" id="usersBox"></div><div class="card hidden" id="userDetail"></div>
+</div>
+<script>
+const API=new URLSearchParams(location.search).get('api')||(location.hostname==='petbutler.win'?'https://api.petbutler.win':'https://petbutler-api.abrahamlerer3178.workers.dev');
+let token=localStorage.getItem('pb_admin_token')||'';
+const $=id=>document.getElementById(id);const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})}});const d=await r.json().catch(()=>({ok:false,error:'bad_response'}));if(!r.ok||d.ok===false)throw new Error(d.message||d.error||('HTTP '+r.status));return d}
+function showMain(){$('loginCard').classList.add('hidden');$('main').classList.remove('hidden');loadAll().catch(e=>{$('msg').textContent=e.message})}
+$('sendBtn').onclick=async()=>{$('loginMsg').textContent='发送中…';try{const d=await api('/api/admin/email-code',{method:'POST',body:JSON.stringify({email:$('email').value.trim()})});$('loginMsg').textContent='验证码已发送（今日已发 '+(d.today_sent==null?'?':d.today_sent)+' / 100）'}catch(e){$('loginMsg').textContent='发送失败：'+e.message+'（仅 Lee 白名单邮箱可获取管理员验证码）'}};
+$('loginBtn').onclick=async()=>{$('loginMsg').textContent='验证中…';try{const d=await api('/api/admin/verify-email',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),code:$('code').value.trim()})});token=d.token||d.session||d.access_token||'';if(!token)throw new Error('登录响应缺少令牌');localStorage.setItem('pb_admin_token',token);$('code').value='';showMain()}catch(e){$('loginMsg').textContent='登录失败：'+e.message}};
+$('logoutBtn').onclick=()=>{token='';localStorage.removeItem('pb_admin_token');location.reload()};
+$('refreshBtn').onclick=()=>loadAll().catch(e=>{$('msg').textContent=e.message});
+function tbl(rows,cols){if(!rows.length)return '<div class="muted">暂无数据</div>';return '<table><tr>'+cols.map(c=>'<th>'+esc(c[0])+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+esc(typeof c[1]==='function'?c[1](r):r[c[1]])+'</td>').join('')+'</tr>').join('')+'</table>'}
+async function queueAct(kind,id,act){try{await api('/api/admin/queue/'+kind+'/'+id+'/'+act,{method:'POST'});$('msg').textContent='已处理：'+kind+' #'+id+' '+act;loadAll()}catch(e){$('msg').textContent=e.message}}
+window.qAct=queueAct;
+window.userDetail=async id=>{try{const d=await api('/api/admin/users-masked/'+id);const u=d.user;$('userDetail').classList.remove('hidden');$('userDetail').innerHTML='<b>用户详情（脱敏）</b><div>'+esc(u.email)+' · '+esc(u.name||'')+' · 角色 '+esc(u.role)+'</div>'+'<div class="muted">其记录 '+d.records.length+' 条，其寻宠 '+d.lost.length+' 条</div>'+tbl(d.records,[['类型','type'],['名称','name'],['电话(脱敏)','phone'],['状态','status'],['时间','created_at']])+tbl(d.lost,[['宠物','pet_name'],['状态','status'],['时间','created_at']])}catch(e){$('msg').textContent=e.message}};
+async function loadAll(){
+const ov=await api('/api/admin/overview');const s=ov.stats||{};
+$('statGrid').innerHTML=[['记录',s.records],['寻宠',s.lost],['线索',s.messages],['用户',s.users],['待审记录',s.pending_records],['被标记线索',s.flagged_messages],['待确认交换',s.pending_exchanges]].map(x=>'<div class="card"><div class="muted">'+esc(x[0])+'</div><div class="num">'+esc(x[1]||0)+'</div></div>').join('');
+const st=ov.status||{};const svc=(name,v)=>'<div class="card"><b>'+esc(name)+'</b><div class="'+(v[0]?'ok':'bad')+'">'+esc(v[1])+'</div><div class="muted">'+esc(v[2]||'')+'</div></div>';
+$('statusBox').innerHTML='<div class="grid">'+svc('Worker',[st.worker&&st.worker.ok,'正常',(st.worker||{}).name||''])+svc('D1 数据库',[st.d1&&st.d1.ok,st.d1&&st.d1.configured?((st.d1.ok)?'正常':'已配置但查询失败'):'未配置'])+svc('R2 存储',[st.r2&&st.r2.ok,st.r2&&st.r2.configured?'已绑定':'未在本 Worker 绑定',(st.r2||{}).note||''])+svc('Pages 前端',[st.pages&&st.pages.ok,'https://petbutler.win '+(st.pages?('HTTP '+st.pages.status):'')])+'</div>'+(st.resend?'<div style="margin-top:10px"><b>Resend 邮箱额度（UTC 今日）</b>：已发 '+esc(st.resend.today_sent)+' / '+esc(st.resend.limit)+'，剩余 '+esc(st.resend.remaining)+'；通道 '+(st.resend.configured?'已配置':'未配置')+'<div style="background:#eef2f6;height:12px;border-radius:6px;margin-top:6px"><div class="bar" style="width:'+Math.min(100,st.resend.today_sent)+'% "></div></div><div class="muted">'+esc(st.resend.note||'')+'；更新时间 '+esc(st.time||'')+'</div></div>':'');
+const tr=ov.trend||[];const mx=Math.max(1,...tr.map(x=>x.records+x.lost+x.messages+x.users));
+$('trendBox').innerHTML=tbl(tr,[['日期','date'],['记录','records'],['寻宠','lost'],['线索','messages'],['用户','users'],['总量条',(r)=>'<div class="bar" style="width:'+Math.round((r.records+r.lost+r.messages+r.users)/mx*100)+'%"></div> '+(r.records+r.lost+r.messages+r.users)]]);
+const q=await api('/api/admin/queue');
+let qh='<h3>待审记录（通过=confirmed / 驳回=cancelled）</h3>'+tbl(q.records,[['ID','id'],['类型','type'],['名称','name'],['电话(脱敏)','phone'],['邮箱(脱敏)','email'],['时间','created_at'],['操作',r=>'<button onclick="qAct(\'record\','+r.id+',\'approve\')">通过</button><button class="danger" onclick="qAct(\'record\','+r.id+',\'reject\')">驳回</button>']]);
+qh+='<h3>被标记线索（通过=取消标记 / 驳回=删除留言）</h3>'+tbl(q.messages,[['ID','id'],['宠物ID','pet_id'],['发送者(脱敏)','sender_email'],['内容','content'],['时间','created_at'],['操作',r=>'<button onclick="qAct(\'message\','+r.id+',\'approve\')">通过</button><button class="danger" onclick="qAct(\'message\','+r.id+',\'reject\')">驳回</button>']]);
+qh+='<h3>待确认联系交换</h3>'+tbl(q.exchanges,[['ID','id'],['宠物ID','pet_id'],['请求者(脱敏)','requester_email'],['发布者(脱敏)','owner_email'],['时间','created_at'],['操作',r=>'<button onclick="qAct(\'exchange\','+r.id+',\'approve\')">通过</button><button class="danger" onclick="qAct(\'exchange\','+r.id+',\'reject\')">驳回</button>']]);
+$('queueBox').innerHTML=qh;
+const rec=await api('/api/admin/records-masked');$('recordsBox').innerHTML=tbl(rec.records,[['ID','id'],['类型','type'],['名称','name'],['电话(脱敏)','phone'],['邮箱(脱敏)','email'],['状态','status'],['详情','detail'],['时间','created_at']]);
+const lost=await api('/api/admin/lost-masked');$('lostBox').innerHTML=tbl(lost.pets,[['ID','id'],['宠物','pet_name'],['品种','breed'],['颜色','color'],['地区','area'],['发布者(脱敏)','owner_email'],['状态','status'],['时间','created_at']]);
+const cl=await api('/api/admin/clues');$('cluesBox').innerHTML=tbl(cl.messages,[['ID','id'],['宠物ID','pet_id'],['发送者(脱敏)','sender_email'],['线索内容','content'],['被标记','flagged'],['时间','created_at']]);
+const us=await api('/api/admin/users-masked');$('usersBox').innerHTML=tbl(us.users,[['ID','id'],['邮箱(脱敏)','email'],['昵称(脱敏)','name'],['角色','role'],['记录数','records_count'],['寻宠数','lost_count'],['线索数','messages_count'],['注册时间','created_at'],['最近登录','last_login'],['操作',r=>'<button class="gray" onclick="userDetail('+r.id+')">详情</button>']]);
+}
+if(token)showMain();
+</script></body></html>
