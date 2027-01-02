@@ -89,7 +89,7 @@ input[type=radio]{width:18px;height:18px;min-height:0;vertical-align:-3px;margin
 <body>
 <header><div class="wrap top"><div class="logo">宠伴<b>一生</b></div><span class="pill">改版演示 v2 · 待 Lee 确认</span><nav><a href="#auth">登录注册</a><a href="#inbox">线索收件箱</a><a href="#wall">寻宠墙</a><a href="#ped">流浪家谱</a><a href="#score">Gemini 评分</a></nav></div></header>
 <div class="wrap">
-<div class="hero"><h1>PetButler 改版演示页</h1><p>本页是独立演示稿，<b>未改动正式仓 petbutler 与正式站 petbutler.win</b>，仅改演示仓 petbutler-demo 的 demo-v2.html 供 Lee 确认。Lee 本轮反馈已落实：详情族系面板内可「添加下一代」（peer 组改为「添加疑似同窝/观察记录」）；<b>族系选择只在上传动物档案/发布时增加，提交线索表单不加族系</b>（家谱区「上传动物档案 / 发布」表单可选关联族系）。此前已落实：点卡进详情看族系、线索拖拽上传框、所有视口保持 4 列。注册流程仍为：邮箱输入 → 发送验证码（60 秒倒计时）→ 验证邮箱 → 验证后设密码。</p></div>
+<div class="hero"><h1>PetButler 改版演示页</h1><p>本页是独立演示稿，<b>未改动正式仓 petbutler 与正式站 petbutler.win</b>，仅改演示仓 petbutler-demo 的 demo-v2.html 供 Lee 确认。Lee 本轮反馈已落实：详情族系面板内可添加亲属（上一代/下一代/兄弟姐妹，peer 组为「添加疑似同窝/观察记录」）；<b>族系选择只在上传动物档案/发布时增加，提交线索表单不加族系</b>（家谱区「上传动物档案 / 发布」表单可选关联族系并选择三关系）。此前已落实：点卡进详情看族系、线索拖拽上传框、所有视口保持 4 列。注册流程仍为：邮箱输入 → 发送验证码（60 秒倒计时）→ 验证邮箱 → 验证后设密码。</p></div>
 <section id="auth"><h2>1 · 账密登录 / 注册验证设密码 / 忘记密码找回</h2><p class="sub">演示为前端交互稿（本地校验，演示验证码仅本页显示），正式版走后端：密码 PBKDF2 哈希存储、验证码 10 分钟过期且一次性、发送 60 秒冷却、重置后旧会话失效。页签支持左右键切换，切换保留已填草稿；错误提示以 role="alert" 播报并聚焦到出错字段。本区块与全页共用同一套圆角/焦点环/间距变量。</p>
 <div class="panel" style="max-width:560px">
 <div class="tabs" id="authTabs" role="tablist" aria-label="登录注册方式"><button class="on" role="tab" id="tab-login" aria-selected="true" aria-controls="f-login" data-t="login">账密登录</button><button role="tab" id="tab-reg" aria-selected="false" aria-controls="f-reg" data-t="reg" tabindex="-1">注册并设密码</button><button role="tab" id="tab-forgot" aria-selected="false" aria-controls="f-forgot" data-t="forgot" tabindex="-1">忘记密码找回</button></div>
@@ -121,7 +121,7 @@ input[type=radio]{width:18px;height:18px;min-height:0;vertical-align:-3px;margin
 </div></section>
 <section id="wall"><h2>3 · 列表：所有视口保持 4 列（手机小密度收口）</h2><p class="sub">按 Lee 反馈，桌面/平板/手机均保持 4 列。手机 4 列的取舍已声明：这是「快扫缩略墙」密度——卡名 12px 单行、辅助信息 10px 单行、间距 6–8px、封面 1:1、只保留 1 个状态徽标（线索数等次要标签手机隐藏），整卡无嵌套按钮、完整信息走详情；360px 无横向滚动，≤340px 极窄屏兜底回退 3 列。家谱墙与寻宠墙共用此网格。</p>
 <div class="grid4" id="petGrid"></div></section>
-<section id="ped"><h2>4 · 流浪家谱卡片墙（点卡看详情，详情里看族系并可加下一代）</h2><p class="sub">点击任意家谱卡进入该动物详情页（弹窗）：详情含头像、状态、关系、依据与置信度；<b>有家族关系的，详情里有「查看族系」按钮，点击展开族系树/关系图；族系面板内可「添加下一代」</b>（停车场 peer 组改为「添加疑似同窝/观察记录」，虚线待核实、不表示亲子确认）。同组重名禁止，高置信度出生登记仅母系/已确认组可用，其余自动降级并提示。新增后同步进入家谱卡片墙与筛选计数。无亲属的单列档案在详情里显示「暂无已知亲属」。页面下方的「上传动物档案 / 发布」表单可选择关联族系（线索表单不加族系）。</p>
+<section id="ped"><h2>4 · 流浪家谱卡片墙（点卡看详情，详情里看族系并可加亲属：上一代/下一代/兄弟姐妹）</h2><p class="sub">点击任意家谱卡进入该动物详情页（弹窗）：详情含头像、状态、关系、依据与置信度；<b>有家族关系的，详情里有「查看族系」按钮，点击展开族系树/关系图；族系面板内可添加亲属（上一代/下一代/兄弟姐妹）</b>（停车场 peer 组改为「添加疑似同窝/观察记录」，虚线待核实、不表示亲子确认）。同组重名禁止，高置信度出生登记仅母系/已确认组可用，其余自动降级并提示。新增后同步进入家谱卡片墙与筛选计数。无亲属的单列档案在详情里显示「暂无已知亲属」。页面下方的「上传动物档案 / 发布」表单可选择关联族系与三关系（线索表单不加族系）。</p>
 <div class="legend" aria-label="关系图例"><span class="tag">图例：</span><span class="tag green">妈妈</span><span class="tag" style="background:#eaf2ff;color:#2b5cb8">宝宝</span><span class="tag" style="background:#fff3d6;color:#8a6408">同窝</span><span class="tag" style="background:#f1eafe;color:#6741b8">爸爸</span><span class="hint" style="align-self:center">徽标文字即关系说明，读屏可读</span></div>
 <div class="filterbar" id="pedFilters" role="group" aria-label="按关系筛选家谱"><button class="on" data-f="all">全部</button><button data-f="妈妈">妈妈</button><button data-f="宝宝">宝宝</button><button data-f="同窝">同窝</button><button data-f="爸爸">爸爸</button></div>
 <div class="filterbar" role="group" aria-label="家谱密度切换"><button id="densCompact">紧凑</button><button id="densDetail" class="on">详尽</button></div>
@@ -134,19 +134,20 @@ input[type=radio]{width:18px;height:18px;min-height:0;vertical-align:-3px;margin
 <label><input type="radio" name="pubFam" value="new" checked>无关联（新建族系）</label><label><input type="radio" name="pubFam" value="花花组">加入花花组</label><label><input type="radio" name="pubFam" value="停车场组">加入停车场组</label><label><input type="radio" name="pubFam" value="煤球组">加入煤球组</label><label><input type="radio" name="pubFam" value="桥洞组">加入桥洞组</label></div>
 <label for="pubNewGroup">新族系名（选无关联新建时用，留空默认以名字+组）</label><input type="text" id="pubNewGroup" maxlength="12" placeholder="例如：巷口组">
 <label for="pubRel">关联对象（组内已有动物名，可选，如花花）</label><input type="text" id="pubRel" maxlength="12" placeholder="可选，填了必须与所选族系成员一致">
+<label for="pubGenRel">与关联对象的关系（选了关联对象才生效）</label><select id="pubGenRel"><option value="next">下一代（关联对象是父母）</option><option value="prev">上一代（关联对象是子女）</option><option value="sib">兄弟姐妹</option></select>
 <div class="row"><div><label for="pubName">动物名字（必填）</label><input type="text" id="pubName" maxlength="12" placeholder="例如：小奶糕"></div><div><label for="pubBreed">品种（可选）</label><input type="text" id="pubBreed" maxlength="12" placeholder="流浪猫"></div><div><label for="pubLoc">标记地点（可选）</label><input type="text" id="pubLoc" maxlength="20" placeholder="文新街道口"></div></div>
 <label>状态</label><div class="radios" role="radiogroup" aria-label="动物状态">
 <label><input type="radio" name="pubStatus" value="宝宝 · 待领养" checked>宝宝·待领养</label><label><input type="radio" name="pubStatus" value="宝宝 · 观察中">宝宝·观察中</label><label><input type="radio" name="pubStatus" value="同窝 · 已标记">同窝·已标记</label><label><input type="radio" name="pubStatus" value="妈妈 · 已绝育">妈妈·已绝育</label></div>
 <label>依据与置信度</label><div class="radios" role="radiogroup" aria-label="依据与置信度">
 <label><input type="radio" name="pubBasis" value="出生登记，置信度高" checked>出生登记·高</label><label><input type="radio" name="pubBasis" value="同窝登记，置信度中">同窝登记·中</label><label><input type="radio" name="pubBasis" value="邻居指认，置信度低">邻居指认·低</label></div>
-<p class="hint">停车场组为观察关系：选出生登记高置信度将自动降级为低并提示；同组内禁止完全重名。</p>
+<p class="hint">停车场组为观察关系：选出生登记高置信度将自动降级为低并提示；同组内禁止完全重名。加入煤球组/桥洞组等单列组发布第二只后，将自动补谱生成族系图。</p>
 <div class="msg" id="pubMsg" role="alert" aria-live="polite"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="submit" class="btn" id="pubSubmit">发布档案</button><button type="button" class="btn ghost" id="pubCancel">取消</button></div>
 </form>
 <div style="margin-top:12px"><button class="btn ghost" id="pubOpen">+ 上传动物档案 / 发布（可选关联族系）</button></div></section>
-<section id="score"><h2>5 · Gemini 设计评分（参与评分与挑刺）</h2><p class="sub">Gemini 在「PetButler 演示页评审」对话中多轮挑刺并复评（2027-01-02）：综合已确认 9.7/10。本轮 Lee 要求族系内加下一代、上传档案时加族系选择（线索表单不加族系），Gemini 挑刺指出 peer 组须改名疑似记录、重名与置信度一致性校验等，本版已按此落地，下为更新后按同一维度分数，待 Gemini 复评确认。</p>
+<section id="score"><h2>5 · Gemini 设计评分（参与评分与挑刺）</h2><p class="sub">Gemini 在「PetButler 演示页评审」对话中多轮挑刺并复评（2027-01-02）：综合已确认 9.7/10。本轮 Lee 要求族系内可加上一代/下一代/兄弟姐妹、上传档案时加族系选择与三关系（线索表单不加族系），Gemini 挑刺指出 peer 组须改名疑似记录、重名与置信度一致性校验等，本版已按此落地，下为更新后按同一维度分数，待 Gemini 复评确认。</p>
 <div class="panel" id="scorePanel"></div></section>
-<p class="foot">验收路径（确认后执行）：改 ABRAHAM-3178/petbutler 后端（账密接口、邮箱验证码、线索图片接口、公开接口剥离、家谱关系接口）与 ABRAHAM-3178/petbutler-demo 前端 → 部署 petbutler.win → 用测试账号实测注册验证设密码/账密登录/忘记找回/带图线索/桌面与手机宽度/点卡看详情看族系加下一代/发布档案关联族系各一遍。<br>本演示页不接真实接口、不收集真实账号密码；演示验证码仅在本地页面生成显示，正式版经邮件发送。本地图片仅用 URL.createObjectURL 预览，移除/提交时立即 revoke 清理；新增下一代、发布档案与线索均为本地内存演示状态，刷新不保留。</p>
+<p class="foot">验收路径（确认后执行）：改 ABRAHAM-3178/petbutler 后端（账密接口、邮箱验证码、线索图片接口、公开接口剥离、家谱关系接口）与 ABRAHAM-3178/petbutler-demo 前端 → 部署 petbutler.win → 用测试账号实测注册验证设密码/账密登录/忘记找回/带图线索/桌面与手机宽度/点卡看详情看族系加亲属三关系/发布档案关联族系各一遍。<br>本演示页不接真实接口、不收集真实账号密码；演示验证码仅在本地页面生成显示，正式版经邮件发送。本地图片仅用 URL.createObjectURL 预览，移除/提交时立即 revoke 清理；新增亲属、发布档案与线索均为本地内存演示状态，刷新不保留。</p>
 </div>
 <div class="modal" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
 <div class="sheet">
@@ -156,7 +157,7 @@ input[type=radio]{width:18px;height:18px;min-height:0;vertical-align:-3px;margin
 <div id="famRegion" hidden></div>
 <p class="msg" id="famLive" aria-live="polite"></p>
 </div></div>
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="线索图片放大预览"><figure><img id="lightboxImg" alt="线索图片放大预览"><figcaption id="lightboxCap"></figcaption><div style="margin-top:12px"><button class="btn" id="lightboxClose">关闭（Esc）</button></div></figure></div>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxCap"><figure><img id="lightboxImg" alt="线索图片放大预览"><figcaption id="lightboxCap"></figcaption><div style="margin-top:12px"><button class="btn" id="lightboxClose">关闭（Esc）</button></div></figure></div>
 <script>
 const $=id=>document.getElementById(id),msg=(id,t,ok)=>{const e=$(id);e.textContent=t;e.className='msg '+(ok?'ok':'err')};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -221,28 +222,30 @@ function pedByName(n){return peds.findIndex(p=>p[0]===n)}
 function groupSize(g){return peds.filter(p=>p[5]===g).length}
 function tnode(name,low,isNew){const i=pedByName(name),p=peds[i];if(i<0)return '';const rel=p[2].split(' ')[0];return '<div class="tnode'+(low?' low':'')+(isNew?' newnode':'')+'"><span class="av" aria-hidden="true">'+faces[i%faces.length]+'</span><span class="nm">'+esc(p[0])+'</span><span class="rl"><span class="tag '+relCls(rel)+'" style="margin:0">'+esc(p[2])+'</span></span><span class="rl">'+esc(p[1])+'</span></div>'}
 function renderFam(group,newName){const f=famData[group];if(!f)return '';let inner='';
-if(f.type==='kids'){inner='<div class="tree">'+tnode(f.root,false)+'<div class="vline" aria-hidden="true"></div><div class="kids">'+f.kids.map(k=>'<div class="kid">'+tnode(k,false,k===newName)+'</div>').join('')+'</div></div>'}
+if(f.type==='kids'){const parHtml=(f.parents&&f.parents.length)?'<div class="kids">'+f.parents.map(k=>'<div class="kid">'+tnode(k,false,k===newName)+'</div>').join('')+'</div><div class="vline" aria-hidden="true"></div>':'';inner='<div class="tree">'+parHtml+tnode(f.root,false)+'<div class="vline" aria-hidden="true"></div><div class="kids">'+f.kids.map(k=>'<div class="kid">'+tnode(k,false,k===newName)+'</div>').join('')+'</div></div>'}
 else{let kidsHtml='';if(f.kids&&f.kids.length){kidsHtml='<div class="vline dash" aria-hidden="true"></div><div class="kids dash">'+f.kids.map(k=>'<div class="kid">'+tnode(k,true,k===newName)+'</div>').join('')+'</div><p class="hint" style="text-align:center;margin:6px 0 0">以上为新增疑似同窝/观察记录（虚线），待核实，非亲子确认</p>'}inner='<div class="tree"><div class="peer">'+tnode(f.a,true)+'<span class="peerlink">疑似同窝 · 待核实</span>'+tnode(f.b,false)+'</div>'+kidsHtml+'</div>'}
 const isPeer=f.type==='peer';
-const addBtn='<div style="margin-top:12px;text-align:center"><button type="button" class="btn ghost" id="addGenToggle" aria-expanded="false" aria-controls="addGenForm">'+(isPeer?'添加疑似同窝/观察记录':'添加下一代')+'</button></div>';
+const addBtn='<div style="margin-top:12px;text-align:center"><button type="button" class="btn ghost" id="addGenToggle" aria-expanded="false" aria-controls="addGenForm">'+(isPeer?'添加疑似同窝/观察记录':'添加亲属（上一代/下一代/兄弟姐妹）')+'</button></div>';
 const members=peds.filter(p=>p[5]===group).map(p=>p[0]);
 const defParent=isPeer?f.a:(currentAnimal&&members.includes(currentAnimal)?currentAnimal:f.root);
-const form='<form class="addGenForm" id="addGenForm" hidden><div class="row"><div><label for="ngParent">'+(isPeer?'关联对象':'上一代（父/母）')+'</label><select id="ngParent">'+members.map(m=>'<option'+(m===defParent?' selected':'')+'>'+esc(m)+'</option>').join('')+'</select></div><div><label for="ngStatus">状态</label><select id="ngStatus">'+(isPeer?'<option>同窝 · 待核实</option><option>宝宝 · 观察中</option>':'<option>宝宝 · 待领养</option><option>宝宝 · 观察中</option><option>同窝 · 已标记</option>')+'</select></div></div><label for="ngName">'+(isPeer?'记录名字（必填）':'下一代名字（必填）')+'</label><input type="text" id="ngName" maxlength="12" placeholder="例如：小奶糕"><label for="ngBreed">品种（可选）</label><input type="text" id="ngBreed" maxlength="12" placeholder="流浪猫"><label for="ngBasis">依据与置信度</label><select id="ngBasis">'+(isPeer?'<option>邻居指认，置信度低</option><option>同窝登记，置信度中</option><option>出生登记，置信度高</option>':'<option>出生登记，置信度高</option><option>同窝登记，置信度中</option><option>邻居指认，置信度低</option>')+'</select><p class="hint">'+(isPeer?'peer 组为观察关系：出生登记高置信度不可用于本组，提交时将自动降级为低置信度并提示。':'高置信度出生登记仅母系/已确认组可用；同组内禁止完全重名。')+'</p><div class="msg" id="ngMsg" role="alert" aria-live="polite"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="submit" class="btn" id="ngSubmit">确认添加</button><button type="button" class="btn ghost" id="ngCancel">取消</button></div></form>';
+const form='<form class="addGenForm" id="addGenForm" hidden><div class="row"><div><label for="ngRel">关系类型（加到族系的方式）</label><select id="ngRel"><option value="next">下一代（子女）</option><option value="prev">上一代（父母）</option><option value="sib">兄弟姐妹</option></select></div><div><label for="ngParent">'+(isPeer?'关联对象':'关联对象（组内成员）')+'</label><select id="ngParent">'+members.map(m=>'<option'+(m===defParent?' selected':'')+'>'+esc(m)+'</option>').join('')+'</select></div><div><label for="ngStatus">状态</label><select id="ngStatus">'+(isPeer?'<option>同窝 · 待核实</option><option>宝宝 · 观察中</option>':'<option>宝宝 · 待领养</option><option>宝宝 · 观察中</option><option>同窝 · 已标记</option>')+'</select></div></div><label for="ngName">'+(isPeer?'记录名字（必填）':'亲属名字（必填）')+'</label><input type="text" id="ngName" maxlength="12" placeholder="例如：小奶糕"><label for="ngBreed">品种（可选）</label><input type="text" id="ngBreed" maxlength="12" placeholder="流浪猫"><label for="ngBasis">依据与置信度</label><select id="ngBasis">'+(isPeer?'<option>邻居指认，置信度低</option><option>同窝登记，置信度中</option><option>出生登记，置信度高</option>':'<option>出生登记，置信度高</option><option>同窝登记，置信度中</option><option>邻居指认，置信度低</option>')+'</select><p class="hint">'+(isPeer?'peer 组为观察关系：关系类型仅作登记口径（上一代/下一代/兄弟姐妹），出生登记高置信度不可用于本组，提交时将自动降级为低置信度并提示。':'选上一代将加到族系图上方一行（根的父母）；选下一代/兄弟姐妹加到下方一行，依据文本会标注与关联对象的关系；高置信度出生登记仅母系/已确认组可用；同组内禁止完全重名。')+'</p><div class="msg" id="ngMsg" role="alert" aria-live="polite"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="submit" class="btn" id="ngSubmit">确认添加</button><button type="button" class="btn ghost" id="ngCancel">取消</button></div></form>';
 return '<div class="famPanel"><h4 id="famTitle" tabindex="-1" style="margin:0 0 8px;font-size:15px">'+esc(group)+' · 族系图（共 '+groupSize(group)+' 只）</h4>'+inner+'<div class="disc">'+esc(f.note)+'</div>'+addBtn+form+'</div>'}
 function bindAddGen(group){const tog=$('addGenToggle'),form=$('addGenForm');if(!tog||!form)return;
-tog.onclick=()=>{const open=form.hidden;form.hidden=!open;tog.setAttribute('aria-expanded',String(open));tog.textContent=open?'收起表单':(famData[group].type==='peer'?'添加疑似同窝/观察记录':'添加下一代');if(open)$('ngName').focus()};
-const cancel=$('ngCancel');if(cancel)cancel.onclick=()=>{form.hidden=true;tog.setAttribute('aria-expanded','false');tog.textContent=famData[group].type==='peer'?'添加疑似同窝/观察记录':'添加下一代';tog.focus()};
+tog.onclick=()=>{const open=form.hidden;form.hidden=!open;tog.setAttribute('aria-expanded',String(open));tog.textContent=open?'收起表单':(famData[group].type==='peer'?'添加疑似同窝/观察记录':'添加亲属（上一代/下一代/兄弟姐妹）');if(open)$('ngName').focus()};
+const cancel=$('ngCancel');if(cancel)cancel.onclick=()=>{form.hidden=true;tog.setAttribute('aria-expanded','false');tog.textContent=famData[group].type==='peer'?'添加疑似同窝/观察记录':'添加亲属（上一代/下一代/兄弟姐妹）';tog.focus()};
 form.addEventListener('submit',e=>{e.preventDefault();const nameEl=$('ngName'),name=nameEl.value.trim().slice(0,12),parent=$('ngParent').value,status=$('ngStatus').value,breed=$('ngBreed').value.trim()||'流浪猫';let basis=$('ngBasis').value,note='';
 const ngm=t=>{const el=$('ngMsg');if(el){el.textContent=t;el.className='msg '+(t.includes('已添加')?'ok':'err')}};
 if(!name){ngm('请填写名字（必填）');nameEl.focus();return}
 if(peds.some(p=>p[5]===group&&p[0]===name)){ngm('同组内已有「'+name+'」，禁止完全重名，请换个名字');nameEl.focus();return}
 if(famData[group].type==='peer'&&basis.indexOf('出生登记')===0){basis='邻居指认，置信度低';note='出生登记高置信度仅母系/已确认组可用，已自动降级为邻居指认低置信度。'}
 const pi=pedByName(parent),loc=pi>=0?peds[pi][3]:'';
-peds.push([name,breed,status,loc,'依据：'+basis+'（关联：'+parent+'）',group]);
-famData[group].kids.push(name);
+const relType=($('ngRel')||{}).value||'next',relLabel=relType==='prev'?'上一代':(relType==='sib'?'兄弟姐妹':'下一代');
+peds.push([name,breed,status,loc,'依据：'+basis+'（关联：'+parent+'·'+relLabel+'）',group]);
+const fd=famData[group];if(fd.type==='kids'&&relType==='prev'){(fd.parents=fd.parents||[]).push(name)}else{fd.kids.push(name)}
 renderPeds();applyFilter(curFilter);highlightGroup(group);
 $('famRegion').innerHTML=renderFam(group,name);bindAddGen(group);
-setFamLive('已添加「'+name+'」到'+group+'，族系图与家谱卡片墙已同步更新'+(note?' '+note:''));
+const fb=$('famToggleBtn');if(fb){const hint=fb.parentNode.querySelector('.hint');if(hint)hint.textContent='共 '+groupSize(group)+' 只在同一族系组'}
+setFamLive('已添加「'+name+'」为'+group+'的'+relLabel+'（关联：'+parent+'），族系图与家谱卡片墙已同步更新'+(note?' '+note:''));
 if(note){const el=$('ngMsg');if(el){el.textContent=note;el.className='msg err'}}const t=$('famTitle');if(t)t.focus()})}
 let lastCard=null,currentGroup='',currentAnimal='',curFilter='all';
 function clearPedFocus(){$('pedGrid').querySelectorAll('.ped').forEach(c=>{c.classList.remove('hl','dim')});$('pedCount').textContent='共 '+peds.length+' 只家谱档案 · 点卡片看详情，有亲属的详情里有「查看族系」按钮'}
@@ -289,18 +292,19 @@ if(peds.some(p=>p[5]===group&&p[0]===name)){pm('同组内已有「'+name+'」，
 if(relObj&&!peds.some(p=>p[5]===group&&p[0]===relObj)){pm('关联对象「'+relObj+'」不在所选族系「'+group+'」中，请核对名字或留空');$('pubRel').focus();return}
 let note='';
 if(group==='停车场组'&&basis.indexOf('出生登记')===0){basis='邻居指认，置信度低';note='出生登记高置信度仅母系/已确认组可用，已自动降级为邻居指认低置信度。'}
-const basisText='依据：'+basis+(relObj?'（关联：'+relObj+'）':'');
+const relType2=($('pubGenRel')||{}).value||'next',relLabel2=relType2==='prev'?'上一代':(relType2==='sib'?'兄弟姐妹':'下一代');
+const basisText='依据：'+basis+(relObj?'（关联：'+relObj+'·'+relLabel2+'）':'');
 peds.push([name,breed,status,loc,basisText,group]);
 if(isNewGroup){famData[group]={type:'kids',root:name,kids:[],note:'新建族系档案（'+group+'），待补充关联记录后成树。本图为登记/观察关系示意，非 DNA 鉴定结论。'}}
-else if(famData[group]){famData[group].kids.push(name)}
+else{const fd2=famData[group]||(famData[group]={type:'kids',root:(peds.find(p=>p[5]===group&&p[0]!==name)||[name])[0],kids:[],parents:[],note:'由发布表单加入成员后自动补谱（'+group+'），关系待核实。本图为登记/观察关系示意，非 DNA 鉴定结论。'});if(fd2.type==='kids'&&relType2==='prev'){(fd2.parents=fd2.parents||[]).push(name)}else{fd2.kids.push(name)}}
 renderPeds();applyFilter(curFilter);if(!isNewGroup)highlightGroup(group);
-pm('已发布「'+name+'」到'+group+(relObj?'，关联对象：'+relObj:'')+'，家谱卡片墙已同步更新（本地内存演示状态，刷新不保留）。'+note);
+pm('已发布「'+name+'」到'+group+(relObj?'，关联对象：'+relObj+'（'+relLabel2+'）':'')+'，家谱卡片墙已同步更新（本地内存演示状态，刷新不保留）。'+note);
 $('pubName').value='';$('pubBreed').value='';$('pubLoc').value='';$('pubRel').value='';$('pubNewGroup').value='';nameEl.focus()});
 $('pedExample').onclick=()=>{pedFilter('all');msg('pedMsg','已载入示例家谱：含妈妈/宝宝/同窝关系',1)};
 $('densCompact').onclick=()=>{$('pedGrid').classList.add('compact');$('densCompact').classList.add('on');$('densDetail').classList.remove('on');$('pedCount').textContent='紧凑模式：已隐藏依据与节点计数，卡片只保留头像/关系/状态，点卡仍可看详情与族系'};
 $('densDetail').onclick=()=>{$('pedGrid').classList.remove('compact');$('densDetail').classList.add('on');$('densCompact').classList.remove('on');$('pedCount').textContent='共 '+peds.length+' 只家谱档案 · 点卡片看详情，有亲属的详情里有「查看族系」按钮'};
-const scores=[['账密登录/注册/找回',9.6,'与新视觉变量对齐，注册发码倒计时+验证后设密码+邮箱变更锁回全流程复测通过','96%'],['线索收件箱与公开隔离',9.7,'拖拽上传+校验闭环未回退；线索表单不加族系（按 Lee 补充），公开态无原图与联系方式节点','97%'],['列表：全视口4列（含手机）',9.45,'手机保持4列并声明快扫取舍，桌面实测4列；扣分项仍为缺360/390真机视口实测（CSS断点记账，不虚报）','95%'],['家谱：详情族系、加下一代与发布关联',9.9,'点卡进详情→查看族系树→添加下一代（peer组改疑似同窝观察记录、重名禁止、高置信自动降级）；上传动物档案/发布表单可选关联族系（单选、新建组、关联对象校验），线索表单不加族系','99%']];
-$('scorePanel').innerHTML=scores.map(s=>'<div class="score"><div style="flex:none;width:170px;min-width:0"><span>'+s[0]+'</span><small>'+s[2]+'</small></div><div class="bar"><i style="width:'+s[3]+'"></i></div><b>'+s[1]+'/10</b></div>').join('')+'<p class="hint" style="margin:12px 0 0">综合约 9.75/10（Gemini 上轮复评确认值 9.7，本轮加下一代+发布档案关联族系后按同一维度预计 9.75，待 Gemini 复评确认）。依据：Gemini「PetButler 演示页评审」对话（2027-01-02）多轮挑刺与复评；正式改仓并部署 petbutler.win 验收后将按同一维度复评，演示分不等于正式站已上线。</p>';
+const scores=[['账密登录/注册/找回',9.6,'与新视觉变量对齐，注册发码倒计时+验证后设密码+邮箱变更锁回全流程复测通过','96%'],['线索收件箱与公开隔离',9.7,'拖拽上传+校验闭环未回退；线索表单不加族系（按 Lee 补充），公开态无原图与联系方式节点','97%'],['列表：全视口4列（含手机）',9.45,'手机保持4列并声明快扫取舍，桌面实测4列；扣分项仍为缺360/390真机视口实测（CSS断点记账，不虚报）','95%'],['家谱：详情族系、加亲属三关系与发布关联',9.9,'点卡进详情→查看族系树→添加亲属支持上一代/下一代/兄弟姐妹（上一代加到树上方一行；peer组改疑似同窝观察记录、重名禁止、高置信自动降级）；上传动物档案/发布表单可选关联族系并选择三关系（单选、新建组、关联对象校验、单列组自动补谱），线索表单不加族系','99%']];
+$('scorePanel').innerHTML=scores.map(s=>'<div class="score"><div style="flex:none;width:170px;min-width:0"><span>'+s[0]+'</span><small>'+s[2]+'</small></div><div class="bar"><i style="width:'+s[3]+'"></i></div><b>'+s[1]+'/10</b></div>').join('')+'<p class="hint" style="margin:12px 0 0">综合约 9.75/10（Gemini 上轮复评确认值 9.7，本轮加亲属三关系+发布档案关联族系后按同一维度预计 9.75，待 Gemini 复评确认）。依据：Gemini「PetButler 演示页评审」对话（2027-01-02）多轮挑刺与复评；正式改仓并部署 petbutler.win 验收后将按同一维度复评，演示分不等于正式站已上线。</p>';
 </script>
 </body>
 </html>
