@@ -2,10 +2,7 @@
 // 后端站内沟通页：https://api.petbutler.win/lost（iframe 嵌入主站）
 (function () {
   var COMM_URL = 'https://api.petbutler.win/lost';
-  function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
-  ready(function () {
-    var main = document.querySelector('main') || document.body;
-    if (document.getElementById('lost-comm')) return;
+  function build() {
     var sec = document.createElement('section');
     sec.id = 'lost-comm';
     sec.setAttribute('aria-label', '寻宠站内沟通');
@@ -20,24 +17,34 @@
       '<a href="#lost-comm">在本页查看站内沟通</a>' +
       '</div>' +
       '<iframe title="PetButler 寻宠站内沟通" src="' + COMM_URL + '" loading="lazy"></iframe>';
-    main.appendChild(sec);
-    function enhanceClue() {
-      var btns = document.querySelectorAll('button');
-      for (var i = 0; i < btns.length; i++) {
-        if ((btns[i].textContent || '').indexOf('提交线索') !== -1) {
-          var host = btns[i].parentElement;
-          if (host && !host.querySelector('[data-lost-comm-link]')) {
-            var a = document.createElement('a');
-            a.href = COMM_URL; a.target = '_blank'; a.rel = 'noopener';
-            a.setAttribute('data-lost-comm-link', '1');
-            a.textContent = '改用站内沟通提供线索（不公开手机号）';
-            a.style.cssText = 'display:inline-block;margin-top:10px;color:#2e7d32;font-weight:600';
-            host.appendChild(a);
-          }
+    return sec;
+  }
+  function ensure() {
+    if (!document.body || document.getElementById('lost-comm')) return;
+    var sec = build();
+    var nav = document.querySelector('nav');
+    if (nav && nav.parentNode === document.body) document.body.insertBefore(sec, nav);
+    else document.body.appendChild(sec);
+  }
+  function enhanceClue() {
+    var btns = document.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      if ((btns[i].textContent || '').indexOf('提交线索') !== -1) {
+        var host = btns[i].parentElement;
+        if (host && !host.querySelector('[data-lost-comm-link]')) {
+          var a = document.createElement('a');
+          a.href = COMM_URL; a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('data-lost-comm-link', '1');
+          a.textContent = '改用站内沟通提供线索（不公开手机号）';
+          a.style.cssText = 'display:inline-block;margin-top:10px;color:#2e7d32;font-weight:600';
+          host.appendChild(a);
         }
       }
     }
-    enhanceClue();
-    if (window.MutationObserver) new MutationObserver(enhanceClue).observe(document.body, { childList: true, subtree: true });
-  });
+  }
+  function init() { ensure(); enhanceClue(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  var tries = 0;
+  var timer = setInterval(function () { init(); tries++; if (tries > 15) clearInterval(timer); }, 1000);
+  if (window.MutationObserver) new MutationObserver(function () { ensure(); enhanceClue(); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
